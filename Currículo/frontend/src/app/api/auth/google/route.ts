@@ -1,3 +1,9 @@
+/**
+ * Endpoint de inicialização do fluxo OAuth 2.0 / OpenID Connect com o Google (`GET /api/auth/google`).
+ *
+ * Aplica rate limiting, valida configuração de ambiente e gera tokens `state` (anti-CSRF)
+ * e PKCE S256 em cookies temporários `HttpOnly` antes de redirecionar para o provedor Google.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import {
   getAuthConfig,
@@ -7,6 +13,7 @@ import {
 import { buildGoogleAuthUrl, generatePkcePair } from '@/lib/auth/googleOidc';
 import { extractClientIp, hashIpForPrivacy, checkAuthRateLimit } from '@/lib/rateLimit';
 
+/** Inicia o handshake de autenticação administrativa com o Google. */
 export async function GET(req: NextRequest) {
   // 1. Rate limiting no fluxo de autenticação
   const clientIp = extractClientIp(req.headers);

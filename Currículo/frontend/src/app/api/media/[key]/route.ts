@@ -1,3 +1,9 @@
+/**
+ * Endpoint de entrega e gerenciamento de mídia armazenada (`GET`/`PATCH`/`DELETE /api/media/[key]`).
+ *
+ * Valida o formato UUIDv4+extensão da chave para impedir Path Traversal, exige sessão
+ * administrativa para arquivos privados e aplica cabeçalhos de isolamento (`nosniff`, CSP sandbox).
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { getAdminSession } from '@/lib/auth/serverAuth';
 import { prisma, isDatabaseAvailable } from '@/lib/prisma';
@@ -13,6 +19,7 @@ interface RouteContext {
   params: Promise<{ key: string }>;
 }
 
+/** Entrega o arquivo solicitado após validar chave, existência e permissão de acesso. */
 export async function GET(req: NextRequest, context: RouteContext) {
   const { key } = await context.params;
 
@@ -98,6 +105,7 @@ export async function GET(req: NextRequest, context: RouteContext) {
   });
 }
 
+/** Atualiza a visibilidade (`isPublic`) de um arquivo armazenado; requer sessão admin. */
 export async function PATCH(req: NextRequest, context: RouteContext) {
   const session = await getAdminSession(req);
   if (!session) {

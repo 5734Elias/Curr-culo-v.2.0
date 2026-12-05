@@ -1,5 +1,9 @@
 'use client';
 
+/**
+ * Gerenciador interativo de competências técnicas no painel CMS (Client Component).
+ * Controla catálogo de habilidades, níveis de proficiência e publicação via `/api/admin/skills`.
+ */
 import React, { useState, useMemo } from 'react';
 import { AdminSkillRecord } from '@/services/cmsDataService';
 import {

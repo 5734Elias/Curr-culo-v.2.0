@@ -23,7 +23,10 @@ export interface AdminSessionPayload extends AdminSessionUser {
 }
 
 /**
- * Cria um token JWT assinado para a sessão administrativa.
+ * Cria um token JWT assinado (HS256) para a sessão administrativa.
+ *
+ * @param user Dados autenticados do administrador autorizado.
+ * @returns Token JWT compactado e assinado com expiração configurada.
  */
 export async function createSessionToken(user: AdminSessionUser): Promise<string> {
   const config = getAuthConfig();
@@ -117,7 +120,10 @@ export async function verifySessionToken(
 }
 
 /**
- * Retorna os cabeçalhos para inclusão ou remoção segura do cookie de sessão.
+ * Retorna as opções de criação segura do cookie de sessão (`HttpOnly`, `SameSite=Lax`, `Secure` em produção).
+ *
+ * @param isProduction Indica se o ambiente atual é produção para ativar a flag `Secure`.
+ * @returns Nome do cookie e objeto de opções compatível com `NextResponse.cookies.set`.
  */
 export function getSessionCookieOptions(isProduction: boolean = process.env.NODE_ENV === 'production') {
   return {
@@ -132,6 +138,12 @@ export function getSessionCookieOptions(isProduction: boolean = process.env.NODE
   };
 }
 
+/**
+ * Retorna as opções de expiração imediata para remoção segura do cookie de sessão no logout.
+ *
+ * @param isProduction Indica se o ambiente atual é produção para manter a flag `Secure`.
+ * @returns Nome do cookie e opções com `maxAge: 0` e data no passado.
+ */
 export function getSessionClearCookieOptions(isProduction: boolean = process.env.NODE_ENV === 'production') {
   return {
     name: SESSION_COOKIE_NAME,

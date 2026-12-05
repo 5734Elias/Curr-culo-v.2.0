@@ -1,3 +1,6 @@
+// Schema relacional do CMS (PostgreSQL + Prisma).
+// Modela administradores, certificados, habilidades, formação, projetos, mídia e logs de auditoria.
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
@@ -7,6 +10,7 @@ generator client {
   provider = "prisma-client-js"
 }
 
+/// Conta administrativa autorizada via Google OIDC (`googleSub` imutável).
 model Administrator {
   id          String    @id @default(uuid())
   googleSub   String    @unique
@@ -22,6 +26,7 @@ model Administrator {
   @@index([email])
 }
 
+/// Curso ou certificação gerenciada pelo CMS e exibida em `/formacao`.
 model Certificate {
   id                 String             @id
   title              String
@@ -53,6 +58,7 @@ model Certificate {
   @@index([displayOrder])
 }
 
+/// Competência técnica associável a certificados e exibida em `/competencias`.
 model Skill {
   id               String             @id @default(uuid())
   name             String             @unique
@@ -99,6 +105,7 @@ model Education {
   @@index([displayOrder])
 }
 
+/// Estudo de caso de projeto técnico exibido em `/projetos` e `/projetos/[slug]`.
 model Project {
   id               String   @id @default(uuid())
   slug             String   @unique
@@ -122,6 +129,7 @@ model Project {
   @@index([published])
 }
 
+/// Metadados de arquivo enviado pelo painel administrativo (credenciais/imagens).
 model MediaAsset {
   id                 String   @id @default(uuid())
   fileName           String
@@ -139,6 +147,7 @@ model MediaAsset {
   @@index([assetType])
 }
 
+/// Trilha imutável de auditoria para operações administrativas no CMS.
 model AuditLog {
   id         String   @id @default(uuid())
   action     String

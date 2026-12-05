@@ -1,6 +1,11 @@
+/**
+ * Endpoint de encerramento da sessão administrativa (`GET`/`POST /api/auth/logout`).
+ * Expiração imediata do cookie de sessão e redirecionamento para `/admin/login`.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { SESSION_COOKIE_NAME } from '@/lib/auth/config';
 
+/** Limpa o cookie de sessão e redireciona o usuário para a tela de login. */
 function handleLogout(req: NextRequest) {
   const loginUrl = new URL('/admin/login?logout=success', req.url);
   const response = NextResponse.redirect(loginUrl);

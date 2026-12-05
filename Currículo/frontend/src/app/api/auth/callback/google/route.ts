@@ -1,3 +1,9 @@
+/**
+ * Endpoint de callback do fluxo Google OAuth 2.0 / OIDC (`GET /api/auth/callback/google`).
+ *
+ * Valida `state` (anti-CSRF), `code_verifier` PKCE, assinatura JWKS do `id_token`,
+ * autorização estrita do administrador (e-mail e `sub` imutável) e emite cookie de sessão JWT.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import {
   OAUTH_STATE_COOKIE_NAME,
@@ -13,11 +19,13 @@ import {
 import { createSessionToken } from '@/lib/auth/session';
 import { extractClientIp, hashIpForPrivacy, checkAuthRateLimit } from '@/lib/rateLimit';
 
+/** Remove os cookies temporários de handshake OAuth (`state` e `code_verifier`). */
 function clearOAuthHandshakeCookies(response: NextResponse): void {
   response.cookies.delete(OAUTH_STATE_COOKIE_NAME);
   response.cookies.delete(OAUTH_PKCE_COOKIE_NAME);
 }
 
+/** Conclui a autenticação Google, valida permissões Zero Trust e cria a sessão admin. */
 export async function GET(req: NextRequest) {
   // Identificação segura do IP para rate limiting e trilha de auditoria
   const clientIp = extractClientIp(req.headers);

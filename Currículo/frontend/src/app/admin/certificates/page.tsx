@@ -12,6 +12,10 @@ export const metadata = {
   },
 };
 
+/**
+ * Página administrativa de gestão de certificados (Server Component).
+ * Protegida por `requireAdminSession`; carrega dados iniciais do CMS e delega ao Client Manager.
+ */
 export default async function AdminCertificatesPage() {
   await requireAdminSession();
   const { certificates, databaseConnected } = await getAllCertificatesAdmin();

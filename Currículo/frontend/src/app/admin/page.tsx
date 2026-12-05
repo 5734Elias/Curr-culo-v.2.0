@@ -13,6 +13,10 @@ import {
   Activity,
 } from 'lucide-react';
 
+/**
+ * Dashboard principal do painel administrativo CMS (Server Component).
+ * Exige sessão administrativa via `requireAdminSession` e exibe métricas consolidadas.
+ */
 export default async function AdminDashboardPage() {
   const session = await requireAdminSession();
   const metrics = await getCmsDashboardMetrics();

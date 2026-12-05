@@ -1,3 +1,7 @@
+/**
+ * Endpoints administrativos para listagem e criação de certificados (`GET`/`POST /api/admin/certificates`).
+ * Exigem sessão administrativa válida e executam revalidação sob demanda (ISR) das páginas públicas.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminSession } from '@/lib/auth/serverAuth';
@@ -9,6 +13,7 @@ import {
 import { CreateCertificateSchema } from '@/schemas/cms';
 import { extractClientIp, hashIpForPrivacy } from '@/lib/rateLimit';
 
+/** Lista os certificados cadastrados no CMS com suporte a filtros administrativos. */
 export async function GET(req: NextRequest) {
   const session = await getAdminSession(req);
   if (!session) {

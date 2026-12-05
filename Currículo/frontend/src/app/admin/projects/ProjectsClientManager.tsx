@@ -1,5 +1,9 @@
 'use client';
 
+/**
+ * Gerenciador interativo de projetos e estudos de caso no painel CMS (Client Component).
+ * Controla listagem, criação, edição de arquiteturas/controles e publicação via `/api/admin/projects`.
+ */
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { AdminProjectRecord } from '@/services/cmsDataService';

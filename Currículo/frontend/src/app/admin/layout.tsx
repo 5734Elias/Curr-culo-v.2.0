@@ -12,6 +12,10 @@ export const metadata = {
   },
 };
 
+/**
+ * Layout do painel administrativo CMS (Server Component, `noindex`/`nofollow`).
+ * Verifica a sessão administrativa e exibe a barra superior apenas quando autenticado.
+ */
 export default async function AdminLayout({
   children,
 }: {
