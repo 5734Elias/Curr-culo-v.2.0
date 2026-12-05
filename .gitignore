@@ -11,6 +11,10 @@ out/
 build/
 dist/
 coverage/
+test-results/
+**/test-results/
+playwright-report/
+**/playwright-report/
 
 # Logs & Debugging
 *.log
