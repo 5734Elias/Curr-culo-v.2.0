@@ -12,6 +12,10 @@ interface CyberMatrixBackgroundProps {
   opacity?: number;
 }
 
+/**
+ * Seletor unificado de efeitos visuais de fundo baseados em Canvas
+ * (`letter-glitch`, `threads` ou `dot-grid`), com opacidade controlada.
+ */
 export const CyberMatrixBackground: React.FC<CyberMatrixBackgroundProps> = ({
   variant = 'letter-glitch',
   opacity = 0.1,

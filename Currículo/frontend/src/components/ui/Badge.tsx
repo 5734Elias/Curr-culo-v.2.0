@@ -2,12 +2,17 @@ import React from 'react';
 import { clsx } from 'clsx';
 import { CourseCategory } from '@/schemas/content';
 
+/** Propriedades do componente `Badge`. */
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  /** Variante visual quando `category` não é informado. */
   variant?: 'cyber' | 'indigo' | 'outline' | 'category';
+  /** Categoria técnica usada para aplicar paleta semântica específica. */
   category?: CourseCategory;
+  /** Tamanho tipográfico e espaçamento da tag. */
   size?: 'sm' | 'md';
 }
 
+/** Etiqueta visual reutilizável para categorias, status e tags técnicas. */
 export const Badge: React.FC<BadgeProps> = ({
   children,
   className,
@@ -17,20 +22,20 @@ export const Badge: React.FC<BadgeProps> = ({
   ...props
 }) => {
   const categoryStyles: Record<CourseCategory, string> = {
-    desenvolvimento: 'bg-[rgba(0,242,255,0.1)] text-[#00f2ff] border-[#00f2ff]/30',
-    dados: 'bg-[rgba(192,193,255,0.1)] text-[#c0c1ff] border-[#c0c1ff]/30',
-    ia: 'bg-[rgba(255,246,228,0.1)] text-[#ffe173] border-[#ffe173]/30',
-    cloud: 'bg-[rgba(116,245,255,0.1)] text-[#74f5ff] border-[#74f5ff]/30',
-    seguranca: 'bg-[rgba(255,180,171,0.1)] text-[#ffb4ab] border-[#ffb4ab]/30',
-    infraestrutura: 'bg-[rgba(185,202,203,0.1)] text-[#b9cacb] border-[#b9cacb]/30',
-    outros: 'bg-[rgba(255,255,255,0.05)] text-[#dce4e4] border-[#849495]/30',
+    desenvolvimento: 'bg-cyber-blue/10 text-cyber-blue border-cyber-blue/30',
+    dados: 'bg-electric-indigo/10 text-electric-indigo border-electric-indigo/30',
+    ia: 'bg-[rgba(255,246,228,0.1)] text-[#ffe173] border-[#ffe173]/30 [.light_&]:bg-amber-100 [.light_&]:text-amber-900 [.light_&]:border-amber-400',
+    cloud: 'bg-cyber-blue/10 text-[#74f5ff] border-[#74f5ff]/30 [.light_&]:bg-cyan-100 [.light_&]:text-cyan-900 [.light_&]:border-cyan-400',
+    seguranca: 'bg-[rgba(255,180,171,0.1)] text-[#ffb4ab] border-[#ffb4ab]/30 [.light_&]:bg-rose-100 [.light_&]:text-rose-900 [.light_&]:border-rose-400',
+    infraestrutura: 'bg-surface-container/60 text-text-muted border-outline-variant',
+    outros: 'bg-surface-low text-text-primary border-outline/40',
   };
 
   const variants = {
-    cyber: 'bg-[rgba(0,242,255,0.12)] text-[#00f2ff] border border-[#00f2ff]/30',
-    indigo: 'bg-[rgba(192,193,255,0.12)] text-[#c0c1ff] border border-[#c0c1ff]/30',
-    outline: 'bg-transparent text-[#b9cacb] border border-[#3a494b]',
-    category: category ? categoryStyles[category] : 'bg-[rgba(0,242,255,0.1)] text-[#00f2ff] border-[#00f2ff]/30',
+    cyber: 'bg-cyber-blue/12 text-cyber-blue border border-cyber-blue/30',
+    indigo: 'bg-electric-indigo/12 text-electric-indigo border border-electric-indigo/30',
+    outline: 'bg-transparent text-text-muted border border-outline-variant',
+    category: category ? categoryStyles[category] : 'bg-cyber-blue/10 text-cyber-blue border-cyber-blue/30',
   };
 
   const sizes = {

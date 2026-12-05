@@ -8,6 +8,9 @@ interface AmbientGlowProps {
   className?: string;
 }
 
+/**
+ * Halo decorativo de fundo (`aria-hidden`, oculto na impressão) em gradiente ciano/índigo.
+ */
 export const AmbientGlow: React.FC<AmbientGlowProps> = ({
   color = 'cyan',
   position = 'top-right',

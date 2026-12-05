@@ -10,6 +10,10 @@ export const metadata: Metadata = {
     'Estudos de caso reais e projetos estruturados em arquitetura de microsserviços, inteligência artificial multimodal, perímetros Fortinet e pipelines de dados.',
 };
 
+/**
+ * Página de Projetos e Estudos de Caso (Server Component).
+ * Carrega os projetos publicados via CMS/fallback e delega a filtragem interativa ao Client Component.
+ */
 export default async function ProjetosPage() {
   const projects = await getPublishedProjects();
 

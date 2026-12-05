@@ -32,6 +32,13 @@ const ALL_NAV_ITEMS = [
   { label: 'Contato', href: '/contato' },
 ];
 
+/**
+ * Barra de navegação principal (Client Component).
+ *
+ * Gerencia a navegação primária (`Início`, `Sobre`, `Projetos`, `Currículo`, `Contato`),
+ * o menu secundário (`Experiência`, `Competências`, `Formação`), menu mobile acessível
+ * com fechamento por Escape/clique externo e o alternador de tema (`ThemeToggle`).
+ */
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -98,21 +105,21 @@ export const Navbar: React.FC = () => {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#3a494b]/50 bg-[#0d1515]/95 backdrop-blur-md transition-colors">
+    <header className="sticky top-0 z-40 w-full border-b border-outline-variant/50 bg-background/95 backdrop-blur-md transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Identidade Editorial */}
         <Link
           href="/"
-          className="flex items-center gap-3 group min-h-[44px] focus-visible:outline-2 focus-visible:outline-[#00f2ff]"
+          className="flex items-center gap-3 group min-h-[44px] focus-visible:outline-2 focus-visible:outline-cyber-blue"
         >
-          <span className="w-9 h-9 rounded-[0.375rem] bg-[#161f21] border border-[#3a494b]/80 flex items-center justify-center text-xs font-semibold tracking-wider text-[#00f2ff] group-hover:border-[#00f2ff]/60 transition-colors">
+          <span className="w-9 h-9 rounded-[0.375rem] bg-surface-container border border-outline-variant/80 flex items-center justify-center text-xs font-semibold tracking-wider text-cyber-blue group-hover:border-cyber-blue/60 transition-colors">
             ER
           </span>
           <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-tight text-[#dce4e4] group-hover:text-[#00f2ff] transition-colors">
+            <span className="text-sm font-semibold tracking-tight text-text-primary group-hover:text-cyber-blue transition-colors">
               Elias Ribeiro dos Reis
             </span>
-            <span className="text-[11px] text-[#b9cacb]">
+            <span className="text-[11px] text-text-muted">
               Engenharia de Software &amp; Arquitetura
             </span>
           </div>
@@ -129,8 +136,8 @@ export const Navbar: React.FC = () => {
                 className={clsx(
                   'px-3.5 py-2 min-h-[44px] inline-flex items-center rounded-[0.375rem] text-sm font-medium transition-colors',
                   isActive
-                    ? 'text-[#00f2ff] bg-[#161f21] font-semibold'
-                    : 'text-[#b9cacb] hover:text-[#dce4e4] hover:bg-[#161f21]/60'
+                    ? 'text-cyber-blue bg-surface-container font-semibold'
+                    : 'text-text-muted hover:text-text-primary hover:bg-surface-container/60'
                 )}
               >
                 {item.label}
@@ -148,8 +155,8 @@ export const Navbar: React.FC = () => {
               className={clsx(
                 'px-3.5 py-2 min-h-[44px] inline-flex items-center gap-1.5 rounded-[0.375rem] text-sm font-medium transition-colors cursor-pointer',
                 isSecondaryActive || moreMenuOpen
-                  ? 'text-[#00f2ff] bg-[#161f21] font-semibold'
-                  : 'text-[#b9cacb] hover:text-[#dce4e4] hover:bg-[#161f21]/60'
+                  ? 'text-cyber-blue bg-surface-container font-semibold'
+                  : 'text-text-muted hover:text-text-primary hover:bg-surface-container/60'
               )}
             >
               <span>Trajetória</span>
@@ -163,7 +170,7 @@ export const Navbar: React.FC = () => {
               <div
                 role="menu"
                 aria-label="Trajetória e Qualificações"
-                className="absolute right-0 mt-2 w-48 rounded-[0.375rem] bg-[#161f21] border border-[#3a494b]/70 shadow-xl py-1.5 z-50"
+                className="absolute right-0 mt-2 w-48 rounded-[0.375rem] bg-surface-low border border-outline-variant/70 shadow-xl py-1.5 z-50"
               >
                 {SECONDARY_NAV_ITEMS.map((item) => {
                   const isActive = pathname === item.href;
@@ -176,8 +183,8 @@ export const Navbar: React.FC = () => {
                       className={clsx(
                         'flex items-center px-4 py-2.5 min-h-[44px] text-sm transition-colors',
                         isActive
-                          ? 'text-[#00f2ff] bg-[#1c2628] font-semibold'
-                          : 'text-[#b9cacb] hover:text-[#dce4e4] hover:bg-[#1c2628]/70'
+                          ? 'text-cyber-blue bg-surface-container font-semibold'
+                          : 'text-text-muted hover:text-text-primary hover:bg-surface-container/70'
                       )}
                     >
                       {item.label}
@@ -188,7 +195,7 @@ export const Navbar: React.FC = () => {
             )}
           </div>
 
-          <div className="ml-2 pl-3 border-l border-[#3a494b]/50 flex items-center">
+          <div className="ml-2 pl-3 border-l border-outline-variant/50 flex items-center">
             <ThemeToggle />
           </div>
         </nav>
@@ -201,7 +208,7 @@ export const Navbar: React.FC = () => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-[0.375rem] text-[#b9cacb] hover:text-[#00f2ff] hover:bg-[#161f21] focus-visible:outline-2 focus-visible:outline-[#00f2ff]"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-[0.375rem] text-text-muted hover:text-cyber-blue hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-cyber-blue"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -215,7 +222,7 @@ export const Navbar: React.FC = () => {
           role="dialog"
           aria-label="Menu móvel"
           aria-modal="true"
-          className="lg:hidden border-b border-[#3a494b]/70 bg-[#12191b] px-4 pt-3 pb-6 space-y-1.5"
+          className="lg:hidden border-b border-outline-variant/70 bg-surface-low px-4 pt-3 pb-6 space-y-1.5"
         >
           {ALL_NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
@@ -227,8 +234,8 @@ export const Navbar: React.FC = () => {
                 className={clsx(
                   'flex items-center px-4 py-2.5 min-h-[44px] rounded-[0.375rem] text-base font-medium transition-colors',
                   isActive
-                    ? 'text-[#00f2ff] bg-[#161f21] font-semibold'
-                    : 'text-[#b9cacb] hover:text-[#dce4e4] hover:bg-[#161f21]/70'
+                    ? 'text-cyber-blue bg-surface-container font-semibold'
+                    : 'text-text-muted hover:text-text-primary hover:bg-surface-container/70'
                 )}
               >
                 {item.label}

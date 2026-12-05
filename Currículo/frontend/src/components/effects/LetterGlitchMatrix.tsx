@@ -10,6 +10,10 @@ interface LetterGlitchMatrixProps {
 const CHARACTERS = '01TSJSAISQLAPIASWAZURESECCODEDATA{}</>λ01010101';
 const PALETTE = ['#00f2ff', '#74f5ff', '#c0c1ff', '#3a494b', '#006a71'];
 
+/**
+ * Fundo decorativo em Canvas estilo matrix de caracteres técnicos.
+ * Opera com baixa opacidade e respeita `prefers-reduced-motion`.
+ */
 export const LetterGlitchMatrix: React.FC<LetterGlitchMatrixProps> = ({
   opacity = 0.1,
   className = '',

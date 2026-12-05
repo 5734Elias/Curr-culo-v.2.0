@@ -1,8 +1,10 @@
+/** Ícones vetoriais SVG acessíveis para redes profissionais (GitHub e LinkedIn). */
 import React from 'react';
 
+/** Ícone SVG da marca GitHub com suporte a props SVG padrão. */
 export const GithubIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
   <svg
-    role="img"
+    aria-hidden="true"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -16,9 +18,10 @@ export const GithubIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
   </svg>
 );
 
+/** Ícone SVG da marca LinkedIn com suporte a props SVG padrão. */
 export const LinkedinIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
   <svg
-    role="img"
+    aria-hidden="true"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"

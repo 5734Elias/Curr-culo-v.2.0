@@ -15,6 +15,10 @@ interface Particle {
   color: string;
 }
 
+/**
+ * Fundo decorativo em Canvas com partículas conectadas por linhas sutis.
+ * Respeita `prefers-reduced-motion` e controla taxa de quadros.
+ */
 export const ThreadsBackground: React.FC<ThreadsBackgroundProps> = ({
   opacity = 0.12,
   className = '',

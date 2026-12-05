@@ -9,6 +9,10 @@ interface RevealProps {
   className?: string;
 }
 
+/**
+ * Componente de revelação progressiva na rolagem (Client Component).
+ * Utiliza `IntersectionObserver` e respeita automaticamente `prefers-reduced-motion`.
+ */
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delayMs = 0,

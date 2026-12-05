@@ -10,6 +10,13 @@ import { EXPERIENCES } from '@/data/experiences';
 import { getPublishedProjects, getPublishedCertificates } from '@/services/cmsDataService';
 import { ArrowRight, FileText, Mail } from 'lucide-react';
 
+/**
+ * Página inicial oficial do portfólio (Server Component).
+ *
+ * Carrega projetos e certificados publicados via `cmsDataService` (com fallback seguro)
+ * e renderiza a identidade visual oficial: Hero com fotografia profissional de Elias à direita,
+ * áreas de atuação, projetos em destaque, trajetória recente e certificações.
+ */
 export default async function HomePage() {
   const [projects, courses] = await Promise.all([
     getPublishedProjects(),
@@ -44,25 +51,25 @@ export default async function HomePage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0d1515] text-[#dce4e4]">
+    <div className="min-h-screen flex flex-col bg-background text-text-primary">
       <Navbar />
 
       <main className="flex-grow">
         {/* 1. HERO PESSOAL: Duas colunas no desktop; foto primeiro no mobile */}
-        <section className="pt-10 pb-16 lg:pt-20 lg:pb-24 border-b border-[#3a494b]/35">
+        <section className="pt-10 pb-16 lg:pt-20 lg:pb-24 border-b border-outline-variant/35">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               {/* Lado Textual */}
               <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
-                <p className="text-sm font-medium tracking-wide text-[#00f2ff]">
+                <p className="text-sm font-medium tracking-wide text-cyber-blue">
                   Analista de Sistemas &amp; Arquiteto de Software
                 </p>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-[#dce4e4] leading-[1.12]">
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-text-primary leading-[1.12]">
                   {PROFILE.name}
                 </h1>
 
-                <p className="text-lg sm:text-xl text-[#b9cacb] leading-relaxed max-w-2xl">
+                <p className="text-lg sm:text-xl text-text-muted leading-relaxed max-w-2xl">
                   Arquiteto de sistemas e desenvolvedor full stack, conectando software, cloud,
                   dados, IA e segurança para transformar problemas complexos em soluções confiáveis.
                 </p>
@@ -85,7 +92,7 @@ export default async function HomePage() {
                   </Link>
                   <Link
                     href="/curriculo"
-                    className="inline-flex items-center justify-center sm:justify-start gap-2 min-h-[44px] px-3 py-2 text-sm font-medium text-[#b9cacb] hover:text-[#00f2ff] transition-colors"
+                    className="inline-flex items-center justify-center sm:justify-start gap-2 min-h-[44px] px-3 py-2 text-sm font-medium text-text-muted hover:text-cyber-blue transition-colors"
                   >
                     <FileText className="w-4 h-4" aria-hidden="true" />
                     <span>Ver Currículo Completo</span>
@@ -95,7 +102,7 @@ export default async function HomePage() {
 
               {/* Lado Visual: Fotografia vertical real com presença editorial */}
               <div className="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2">
-                <figure className="w-full max-w-[400px] rounded-[0.5rem] overflow-hidden bg-[#12191b] border border-[#3a494b]/45 shadow-2xl">
+                <figure className="w-full max-w-[400px] rounded-[0.5rem] overflow-hidden bg-surface-low border border-outline-variant/45 shadow-2xl">
                   <div className="relative aspect-[3/4] w-full overflow-hidden">
                     <Image
                       src="/images/elias-hero-architecture.webp"
@@ -106,12 +113,12 @@ export default async function HomePage() {
                       priority
                     />
                   </div>
-                  <figcaption className="px-5 py-4 bg-[#12191b] border-t border-[#3a494b]/35 flex items-center justify-between gap-4">
+                  <figcaption className="px-5 py-4 bg-surface-low border-t border-outline-variant/35 flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-sm font-semibold text-[#dce4e4]">
+                      <p className="text-sm font-semibold text-text-primary">
                         Software, Cloud &amp; Segurança
                       </p>
-                      <p className="text-xs text-[#b9cacb]">{PROFILE.location}</p>
+                      <p className="text-xs text-text-muted">{PROFILE.location}</p>
                     </div>
                   </figcaption>
                 </figure>
@@ -121,30 +128,30 @@ export default async function HomePage() {
         </section>
 
         {/* 2. PROVA RÁPIDA DE VALOR */}
-        <section className="py-12 border-b border-[#3a494b]/30 bg-[#11181a]">
+        <section className="py-12 border-b border-outline-variant/30 bg-surface-low">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
               <div className="space-y-1">
-                <p className="text-3xl font-bold tracking-tight text-[#dce4e4]">
+                <p className="text-3xl font-bold tracking-tight text-text-primary">
                   {courses.length} certificações
                 </p>
-                <p className="text-sm text-[#b9cacb]">
+                <p className="text-sm text-text-muted">
                   Formação auditada em engenharia, dados, nuvem e cibersegurança (SENAI, AWS, Fortinet).
                 </p>
               </div>
               <div className="space-y-1">
-                <p className="text-3xl font-bold tracking-tight text-[#dce4e4]">
+                <p className="text-3xl font-bold tracking-tight text-text-primary">
                   {projects.length} estudos de caso
                 </p>
-                <p className="text-sm text-[#b9cacb]">
+                <p className="text-sm text-text-muted">
                   Projetos documentados com arquitetura, controles de segurança e resultados mensuráveis.
                 </p>
               </div>
               <div className="space-y-1">
-                <p className="text-3xl font-bold tracking-tight text-[#dce4e4]">
+                <p className="text-3xl font-bold tracking-tight text-text-primary">
                   5+ organizações
                 </p>
-                <p className="text-sm text-[#b9cacb]">
+                <p className="text-sm text-text-muted">
                   Atuação contínua conectando infraestrutura crítica, integração de sistemas e entrega de valor.
                 </p>
               </div>
@@ -156,7 +163,7 @@ export default async function HomePage() {
         <section className="py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
-              <figure className="w-full max-w-[420px] mx-auto lg:mx-0 rounded-[0.5rem] overflow-hidden bg-[#12191b] border border-[#3a494b]/40">
+              <figure className="w-full max-w-[420px] mx-auto lg:mx-0 rounded-[0.5rem] overflow-hidden bg-surface-low border border-outline-variant/40">
                 <div className="relative aspect-[3/4] w-full overflow-hidden">
                   <Image
                     src="/images/elias-data-center.webp"
@@ -166,7 +173,7 @@ export default async function HomePage() {
                     className="object-cover object-top"
                   />
                 </div>
-                <figcaption className="px-5 py-3.5 bg-[#12191b] border-t border-[#3a494b]/35 text-xs text-[#b9cacb]">
+                <figcaption className="px-5 py-3.5 bg-surface-low border-t border-outline-variant/35 text-xs text-text-muted">
                   Da operação de Data Center à arquitetura de software corporativo.
                 </figcaption>
               </figure>
@@ -174,13 +181,13 @@ export default async function HomePage() {
 
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-2">
-                <p className="text-sm font-medium text-[#00f2ff]">Sobre minha trajetória</p>
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#dce4e4]">
+                <p className="text-sm font-medium text-cyber-blue">Sobre minha trajetória</p>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">
                   Visão ponta a ponta entre infraestrutura e código
                 </h2>
               </div>
 
-              <div className="space-y-4 text-base text-[#b9cacb] leading-relaxed">
+              <div className="space-y-4 text-base text-text-muted leading-relaxed">
                 <p>
                   Sou Analista de Sistemas e Desenvolvedor Full Stack na FapUnifesp, com trajetória
                   construída na prática — desde o suporte e a sustentação de infraestrutura até o
@@ -197,7 +204,7 @@ export default async function HomePage() {
               <div className="pt-2">
                 <Link
                   href="/sobre"
-                  className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#00f2ff] hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-cyber-blue hover:underline underline-offset-4"
                 >
                   <span>Conhecer trajetória completa e princípios de trabalho</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -208,11 +215,11 @@ export default async function HomePage() {
         </section>
 
         {/* 4. ÁREAS DE ATUAÇÃO */}
-        <section className="py-20 border-y border-[#3a494b]/30 bg-[#11181a]">
+        <section className="py-20 border-y border-outline-variant/30 bg-surface-low">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="max-w-2xl space-y-2">
-              <p className="text-sm font-medium text-[#00f2ff]">Áreas de atuação</p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#dce4e4]">
+              <p className="text-sm font-medium text-cyber-blue">Áreas de atuação</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">
                 Especialidades aplicadas a problemas reais
               </h2>
             </div>
@@ -225,8 +232,8 @@ export default async function HomePage() {
                   className="flex flex-col justify-between p-6"
                 >
                   <div className="space-y-3">
-                    <h3 className="text-lg font-semibold text-[#dce4e4]">{area.title}</h3>
-                    <p className="text-sm text-[#b9cacb] leading-relaxed">{area.description}</p>
+                    <h3 className="text-lg font-semibold text-text-primary">{area.title}</h3>
+                    <p className="text-sm text-text-muted leading-relaxed">{area.description}</p>
                   </div>
                 </Card>
               ))}
@@ -238,14 +245,14 @@ export default async function HomePage() {
         <section className="py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-sm font-medium text-[#00f2ff]">Projetos selecionados</p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#dce4e4]">
+              <p className="text-sm font-medium text-cyber-blue">Projetos selecionados</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">
                 Estudos de caso e entregas
               </h2>
             </div>
             <Link
               href="/projetos"
-              className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#00f2ff] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-cyber-blue hover:underline underline-offset-4"
             >
               <span>Ver todos os projetos</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -263,16 +270,16 @@ export default async function HomePage() {
                   className="flex flex-col justify-between p-6"
                 >
                   <div className="space-y-4">
-                    <h3 className="text-xl font-semibold text-[#dce4e4] leading-snug">
+                    <h3 className="text-xl font-semibold text-text-primary leading-snug">
                       {project.title}
                     </h3>
 
-                    <p className="text-sm text-[#b9cacb] leading-relaxed">{project.problem}</p>
+                    <p className="text-sm text-text-muted leading-relaxed">{project.problem}</p>
 
                     {primaryOutcome && (
-                      <div className="pt-3 border-t border-[#3a494b]/40">
-                        <p className="text-xs text-[#849495]">{primaryOutcome.label}</p>
-                        <p className="text-sm font-semibold text-[#dce4e4] mt-0.5">
+                      <div className="pt-3 border-t border-outline-variant/40">
+                        <p className="text-xs text-text-muted">{primaryOutcome.label}</p>
+                        <p className="text-sm font-semibold text-text-primary mt-0.5">
                           {primaryOutcome.value}
                         </p>
                       </div>
@@ -282,7 +289,7 @@ export default async function HomePage() {
                       {project.technologies.slice(0, 3).map((tech) => (
                         <span
                           key={tech}
-                          className="text-xs px-2.5 py-1 rounded-[0.25rem] bg-[#12191b] text-[#b9cacb] border border-[#3a494b]/50"
+                          className="text-xs px-2.5 py-1 rounded-[0.25rem] bg-surface-low text-text-muted border border-outline-variant/50"
                         >
                           {tech}
                         </span>
@@ -290,10 +297,10 @@ export default async function HomePage() {
                     </div>
                   </div>
 
-                  <div className="pt-6 mt-6 border-t border-[#3a494b]/35">
+                  <div className="pt-6 mt-6 border-t border-outline-variant/35">
                     <Link
                       href={`/projetos/${project.slug}`}
-                      className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#00f2ff] hover:underline underline-offset-4"
+                      className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-cyber-blue hover:underline underline-offset-4"
                     >
                       <span>Ler estudo de caso</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -306,7 +313,7 @@ export default async function HomePage() {
         </section>
 
         {/* 6. EXPERIÊNCIA, COLABORAÇÃO & FORMAÇÃO */}
-        <section className="py-20 border-t border-[#3a494b]/30 bg-[#11181a]">
+        <section className="py-20 border-t border-outline-variant/30 bg-surface-low">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
             {/* Bloco de Colaboração em Equipe */}
             <Card surfaceTier="featured" className="p-0 overflow-hidden">
@@ -321,11 +328,11 @@ export default async function HomePage() {
                   />
                 </div>
                 <div className="lg:col-span-6 p-8 flex flex-col justify-center space-y-4">
-                  <p className="text-sm font-medium text-[#00f2ff]">Colaboração multidisciplinar</p>
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#dce4e4]">
+                  <p className="text-sm font-medium text-cyber-blue">Colaboração multidisciplinar</p>
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
                     Atuação integrada entre engenharia, dados e operações
                   </h2>
-                  <p className="text-base text-[#b9cacb] leading-relaxed">
+                  <p className="text-base text-text-muted leading-relaxed">
                     Experiência trabalhando em conjunto com times de infraestrutura, suporte
                     especializado, engenharia de dados e inteligência artificial para entregar
                     sistemas confiáveis e sustentáveis.
@@ -339,22 +346,22 @@ export default async function HomePage() {
               {/* Experiência Recente */}
               <div className="space-y-6">
                 <div className="flex items-center justify-between gap-4">
-                  <h2 className="text-2xl font-bold text-[#dce4e4]">Experiência recente</h2>
+                  <h2 className="text-2xl font-bold text-text-primary">Experiência recente</h2>
                   <Link
                     href="/experiencia"
-                    className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-[#00f2ff] hover:underline underline-offset-4"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-cyber-blue hover:underline underline-offset-4"
                   >
                     <span>Ver histórico</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>
 
-                <ol className="space-y-5 border-l border-[#3a494b]/60 pl-6">
+                <ol className="space-y-5 border-l border-outline-variant/60 pl-6">
                   {recentExperiences.map((exp) => (
                     <li key={exp.id} className="space-y-1">
-                      <p className="text-xs text-[#00f2ff] font-medium">{exp.period}</p>
-                      <h3 className="text-base font-semibold text-[#dce4e4]">{exp.role}</h3>
-                      <p className="text-sm text-[#b9cacb]">{exp.company}</p>
+                      <p className="text-xs text-cyber-blue font-medium">{exp.period}</p>
+                      <h3 className="text-base font-semibold text-text-primary">{exp.role}</h3>
+                      <p className="text-sm text-text-muted">{exp.company}</p>
                     </li>
                   ))}
                 </ol>
@@ -363,10 +370,10 @@ export default async function HomePage() {
               {/* Formação & Certificações em Destaque */}
               <div className="space-y-6">
                 <div className="flex items-center justify-between gap-4">
-                  <h2 className="text-2xl font-bold text-[#dce4e4]">Formação &amp; Certificações</h2>
+                  <h2 className="text-2xl font-bold text-text-primary">Formação &amp; Certificações</h2>
                   <Link
                     href="/formacao"
-                    className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-[#00f2ff] hover:underline underline-offset-4"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-cyber-blue hover:underline underline-offset-4"
                   >
                     <span>Ver todas ({courses.length})</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -377,16 +384,16 @@ export default async function HomePage() {
                   {featuredCourses.map((course) => (
                     <li
                       key={course.id}
-                      className="p-4 rounded-[0.375rem] bg-[#161f21] border border-[#3a494b]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      className="p-4 rounded-[0.375rem] bg-surface-container border border-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div>
-                        <h3 className="text-sm sm:text-base font-semibold text-[#dce4e4]">
+                        <h3 className="text-sm sm:text-base font-semibold text-text-primary">
                           {course.title}
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#b9cacb]">{course.institution}</p>
+                        <p className="text-xs sm:text-sm text-text-muted">{course.institution}</p>
                       </div>
                       {course.workloadHours && (
-                        <span className="text-xs font-medium text-[#00f2ff] shrink-0">
+                        <span className="text-xs font-medium text-cyber-blue shrink-0">
                           {course.workloadHours}h
                         </span>
                       )}
@@ -403,10 +410,10 @@ export default async function HomePage() {
           <Card surfaceTier="featured" className="p-8 sm:p-12">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="space-y-3 max-w-2xl">
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#dce4e4]">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
                   Vamos conversar sobre sua equipe ou próximo projeto?
                 </h2>
-                <p className="text-base text-[#b9cacb] leading-relaxed">
+                <p className="text-base text-text-muted leading-relaxed">
                   {PROFILE.availability}. Entre em contato diretamente por WhatsApp, Telegram,
                   e-mail ou LinkedIn.
                 </p>
