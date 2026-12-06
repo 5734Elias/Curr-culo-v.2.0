@@ -12,6 +12,7 @@ export interface SendMessageResult {
   error?: string;
 }
 
+/** Remove chaves de API da Resend (`re_*`) antes de registrar mensagens de erro em logs. */
 function redactSensitiveData(input: string): string {
   return input.replace(/re_[a-zA-Z0-9_-]+/g, 're_***');
 }

@@ -1,3 +1,9 @@
+/**
+ * Endpoint administrativo para upload seguro de credenciais e imagens (`POST /api/admin/media/upload`).
+ *
+ * Exige sessão administrativa, aplica limite de 5 MB, valida MIME allowlist,
+ * verifica assinatura binária (Magic Bytes), sanitiza nome de arquivo e persiste com SHA-256.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'node:crypto';
 import { getAdminSession } from '@/lib/auth/serverAuth';

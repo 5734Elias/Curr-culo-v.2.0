@@ -1,9 +1,17 @@
+/**
+ * Endpoint público de envio do formulário de contato (`POST /api/contact`).
+ *
+ * Aplica validação de Content-Type, verificação de IP na borda, rate limiting
+ * com anonimização SHA-256, leitura limitada a 10KB, validação Zod estrita,
+ * honeypot anti-spam e envio via `contactService`.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { ContactPayloadSchema } from '@/schemas/content';
 import { extractClientIp, hashIpForPrivacy, checkRateLimit } from '@/lib/rateLimit';
 import { readRequestBodyWithLimit } from '@/lib/bodyLimiter';
 import { sendContactEmail } from '@/services/contactService';
 
+/** Processa e valida a mensagem de contato enviada pelo visitante. */
 export async function POST(req: NextRequest) {
   try {
     // 1. Validação de Content-Type (Rejeita tipos não suportados com HTTP 415)

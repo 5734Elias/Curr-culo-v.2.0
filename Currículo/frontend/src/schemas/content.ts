@@ -1,5 +1,12 @@
+/**
+ * Schemas Zod de validação em runtime para os dados públicos do portfólio.
+ *
+ * Define contratos para cursos/certificados, estudos de caso de projetos,
+ * experiências profissionais e payload do formulário de contato (com anti-spam).
+ */
 import { z } from 'zod';
 
+/** Categorias técnicas suportadas para classificação de cursos e competências. */
 export const CourseCategorySchema = z.enum([
   'desenvolvimento',
   'dados',
@@ -46,6 +53,7 @@ export const SkillItemSchema = z.object({
 
 export type SkillItem = z.infer<typeof SkillItemSchema>;
 
+/** Schema de validação para registro de curso ou certificação pública. */
 export const CourseSchema = z.object({
   id: z.string(),
   title: z.string(),
@@ -84,6 +92,7 @@ export const ProjectLinkSchema = z.object({
 
 export type ProjectLink = z.infer<typeof ProjectLinkSchema>;
 
+/** Schema de validação para estudo de caso de projeto técnico. */
 export const ProjectCaseSchema = z.object({
   slug: z.string(),
   title: z.string(),
@@ -101,6 +110,7 @@ export const ProjectCaseSchema = z.object({
 
 export type ProjectCase = z.infer<typeof ProjectCaseSchema>;
 
+/** Schema de validação para vínculo de experiência profissional. */
 export const ExperienceSchema = z.object({
   id: z.string(),
   company: z.string(),
@@ -118,6 +128,10 @@ export const ExperienceSchema = z.object({
 
 export type Experience = z.infer<typeof ExperienceSchema>;
 
+/**
+ * Schema estrito (`.strict()`) do formulário público de contato.
+ * Rejeita campos extras, quebras de linha em cabeçalhos e exige consentimento LGPD.
+ */
 export const ContactPayloadSchema = z
   .object({
     name: z

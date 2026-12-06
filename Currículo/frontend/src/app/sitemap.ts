@@ -5,6 +5,9 @@ import { getSiteUrl } from '@/lib/siteConfig';
 // Data real da última auditoria e publicação das páginas do portfólio v3.0
 const LAST_AUDITED_DATE = new Date('2026-10-27T13:00:00.000Z');
 
+/**
+ * Gera o `sitemap.xml` canônico com rotas estáticas principais e estudos de caso de projetos.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
 

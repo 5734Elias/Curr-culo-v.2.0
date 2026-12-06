@@ -1,3 +1,10 @@
+/**
+ * Layout raiz da aplicação (Server Component).
+ *
+ * Configura fontes (`Inter` e `JetBrains_Mono`), metadados globais de SEO/OpenGraph,
+ * script inline de prevenção de FOUC para o tema claro/escuro, dados estruturados
+ * JSON-LD (`Person` e `WebSite`) e fundo visual global.
+ */
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';

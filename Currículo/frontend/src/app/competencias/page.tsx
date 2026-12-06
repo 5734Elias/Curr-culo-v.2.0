@@ -90,9 +90,10 @@ const SKILL_GROUPS = [
   },
 ];
 
+/** Página de Competências Técnicas (Server Component) agrupada por domínio de engenharia. */
 export default function CompetenciasPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0d1515] text-[#dce4e4]">
+    <div className="min-h-screen flex flex-col bg-background text-text-primary">
       <Navbar />
 
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
@@ -106,7 +107,7 @@ export default function CompetenciasPage() {
           {SKILL_GROUPS.map((group) => {
             const IconComponent = group.icon;
             return (
-              <Card key={group.category} hoverEffect className="bg-[#192122]/90 border border-[#3a494b] flex flex-col justify-between">
+              <Card key={group.category} hoverEffect className="bg-surface-container/90 border border-outline-variant flex flex-col justify-between">
                 <div>
                   <CardHeader>
                     <div className="flex items-center gap-3">
@@ -127,7 +128,7 @@ export default function CompetenciasPage() {
                   <CardContent className="space-y-6 pt-2">
                     {/* Lista de Habilidades */}
                     <div className="space-y-2">
-                      <span className="text-[11px] font-mono text-[#849495] uppercase tracking-wider block">
+                      <span className="text-[11px] font-mono text-text-muted uppercase tracking-wider block">
                         Competências Práticas:
                       </span>
                       <div className="flex flex-wrap gap-2">
@@ -140,15 +141,15 @@ export default function CompetenciasPage() {
                     </div>
 
                     {/* Evidências de Aprendizado */}
-                    <div className="p-3 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] space-y-2">
-                      <span className="text-[11px] font-mono text-[#00f2ff] flex items-center gap-1.5 uppercase tracking-wider">
+                    <div className="p-3 rounded-[0.25rem] bg-surface-low border border-outline-variant space-y-2">
+                      <span className="text-[11px] font-mono text-cyber-blue flex items-center gap-1.5 uppercase tracking-wider">
                         <CheckCircle className="w-3.5 h-3.5" />
                         Evidências Factuais:
                       </span>
-                      <ul className="space-y-1 text-xs text-[#b9cacb]">
+                      <ul className="space-y-1 text-xs text-text-muted">
                         {group.evidences.map((ev, i) => (
                           <li key={i} className="flex items-start gap-1.5 font-mono text-[11px]">
-                            <span className="text-[#00f2ff]">•</span>
+                            <span className="text-cyber-blue">•</span>
                             <span>{ev}</span>
                           </li>
                         ))}
@@ -161,10 +162,10 @@ export default function CompetenciasPage() {
           })}
         </div>
 
-        <div className="p-6 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#b9cacb]">
+        <div className="p-6 rounded-[0.25rem] bg-surface-low border border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
           <div>
-            <h4 className="text-sm font-bold text-[#dce4e4]">Quer visualizar os certificados completos com carga horária?</h4>
-            <p className="text-xs text-[#b9cacb] mt-0.5">Acesse a aba de formação e consulte todos os 25 comprovantes emitidos pelo SENAI.</p>
+            <h4 className="text-sm font-bold text-text-primary">Quer visualizar os certificados completos com carga horária?</h4>
+            <p className="text-xs text-text-muted mt-0.5">Acesse a aba de formação e consulte todos os 25 comprovantes emitidos pelo SENAI.</p>
           </div>
           <Link href="/formacao">
             <Button variant="primary" size="sm" rightIcon={<ArrowRight className="w-4 h-4" />}>

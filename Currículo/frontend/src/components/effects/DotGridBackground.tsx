@@ -7,6 +7,10 @@ interface DotGridBackgroundProps {
   className?: string;
 }
 
+/**
+ * Fundo decorativo em Canvas com grade de pontos reativa ao cursor.
+ * Respeita `prefers-reduced-motion` e pausa quando fora de foco/reduzido.
+ */
 export const DotGridBackground: React.FC<DotGridBackgroundProps> = ({
   opacity = 0.12,
   className = '',

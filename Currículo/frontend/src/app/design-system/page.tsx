@@ -11,6 +11,10 @@ import { Modal } from '@/components/ui/Modal';
 import { CyberMatrixBackground, BackgroundVariant } from '@/components/effects/CyberMatrixBackground';
 import { Shield, Code, Terminal, Award, CheckCircle, Sparkles, Layers, Cpu } from 'lucide-react';
 
+/**
+ * Catálogo interativo do Design System (Client Component, excluído do `robots.txt`).
+ * Demonstra tokens, botões, badges, superfícies e variações de fundo Canvas.
+ */
 export default function DesignSystemCatalogPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [bgVariant, setBgVariant] = useState<BackgroundVariant>('letter-glitch');

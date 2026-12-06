@@ -10,6 +10,10 @@ interface StaggerGroupProps {
   className?: string;
 }
 
+/**
+ * Agrupador de animações em cascata (Client Component).
+ * Envolve cada filho em `<Reveal>` com atraso incremental (`staggerMs`).
+ */
 export const StaggerGroup: React.FC<StaggerGroupProps> = ({
   children,
   staggerMs = 80,

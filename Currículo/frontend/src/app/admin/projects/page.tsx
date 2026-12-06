@@ -12,6 +12,10 @@ export const metadata = {
   },
 };
 
+/**
+ * Página administrativa de gestão de projetos e estudos de caso (Server Component).
+ * Protegida por `requireAdminSession`; carrega dados do CMS e delega ao Client Manager.
+ */
 export default async function AdminProjectsPage() {
   await requireAdminSession();
   const { projects, databaseConnected } = await getAllProjectsAdmin();

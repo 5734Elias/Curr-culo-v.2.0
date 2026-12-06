@@ -12,6 +12,10 @@ export const metadata = {
   },
 };
 
+/**
+ * Página administrativa de gestão de competências técnicas (Server Component).
+ * Protegida por `requireAdminSession`; carrega dados do CMS e delega ao Client Manager.
+ */
 export default async function AdminSkillsPage() {
   await requireAdminSession();
   const { skills, databaseConnected } = await getAllSkillsAdmin();

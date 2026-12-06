@@ -2,6 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { SESSION_COOKIE_NAME } from './lib/auth/config';
 import { verifySessionToken } from './lib/auth/session';
 
+/**
+ * Middleware de borda para proteção das rotas administrativas (`/admin/*`).
+ *
+ * Libera apenas `/admin/login` e exige cookie de sessão JWT válido para todas
+ * as demais rotas administrativas, removendo cookies inválidos ou expirados.
+ *
+ * @param req Requisição HTTP interceptada pelo Next.js.
+ * @returns Resposta de continuidade ou redirecionamento seguro para `/admin/login`.
+ */
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 

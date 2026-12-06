@@ -6,6 +6,10 @@ import Link from 'next/link';
 import { Shield, Lock, AlertTriangle, CheckCircle2, ArrowLeft, KeyRound } from 'lucide-react';
 import { resolveLoginErrorDetails } from '@/lib/auth/config';
 
+/**
+ * Conteúdo interno da tela de login administrativo (`/admin/login`).
+ * Lê parâmetros de query (`error`, `reason`, `logout`) e exibe feedback seguro sem vazar segredos.
+ */
 function LoginContent() {
   const searchParams = useSearchParams();
   const error = searchParams.get('error');

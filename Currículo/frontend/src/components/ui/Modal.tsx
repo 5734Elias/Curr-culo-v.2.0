@@ -15,6 +15,10 @@ export interface ModalProps {
   size?: 'md' | 'lg' | 'xl';
 }
 
+/**
+ * Janela modal acessível (Client Component) com foco preso (`focus trap`),
+ * restauração de foco ao fechar, bloqueio de scroll no body e fechamento por `Escape`.
+ */
 export const Modal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
@@ -109,7 +113,7 @@ export const Modal: React.FC<ModalProps> = ({
     >
       {/* Backdrop Overlay */}
       <div
-        className="fixed inset-0 bg-[#080f10]/85 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[#080f10]/85 [.light_&]:bg-slate-950/60 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -119,27 +123,27 @@ export const Modal: React.FC<ModalProps> = ({
         ref={modalRef}
         tabIndex={-1}
         className={clsx(
-          'relative w-full rounded-[0.25rem] bg-[#192122] border border-[#00f2ff]/40 shadow-[0_0_35px_rgba(0,242,255,0.2)] overflow-hidden z-10 text-[#dce4e4] my-8 focus:outline-none',
+          'relative w-full rounded-[0.25rem] bg-surface-container border border-cyber-blue/40 shadow-[0_0_35px_rgba(0,242,255,0.2)] [.light_&]:bg-surface-lowest [.light_&]:shadow-2xl overflow-hidden z-10 text-text-primary my-8 focus:outline-none',
           sizeClasses[size]
         )}
       >
         {/* Modal Header */}
-        <div className="flex items-start justify-between p-5 sm:p-6 border-b border-[#3a494b]/80 bg-[#151d1e]">
+        <div className="flex items-start justify-between p-5 sm:p-6 border-b border-outline-variant/80 bg-surface-low">
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#00f2ff] block mb-1">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-cyber-blue block mb-1">
               [ Evidência Verificável ]
             </span>
-            <h2 id={titleId} className="text-xl font-bold text-[#dce4e4] tracking-tight">
+            <h2 id={titleId} className="text-xl font-bold text-text-primary tracking-tight">
               {title}
             </h2>
-            {subtitle && <p className="text-xs text-[#b9cacb] mt-1">{subtitle}</p>}
+            {subtitle && <p className="text-xs text-text-muted mt-1">{subtitle}</p>}
           </div>
           <Button
             variant="ghost"
             size="sm"
             onClick={onClose}
             aria-label="Fechar janela modal"
-            className="text-[#b9cacb] hover:text-[#00f2ff] p-1.5"
+            className="text-text-muted hover:text-cyber-blue p-1.5"
           >
             <X className="w-5 h-5" />
           </Button>
@@ -150,7 +154,7 @@ export const Modal: React.FC<ModalProps> = ({
 
         {/* Modal Footer */}
         {footer && (
-          <div className="flex items-center justify-end gap-3 p-4 sm:p-6 border-t border-[#3a494b]/80 bg-[#151d1e]">
+          <div className="flex items-center justify-end gap-3 p-4 sm:p-6 border-t border-outline-variant/80 bg-surface-low">
             {footer}
           </div>
         )}

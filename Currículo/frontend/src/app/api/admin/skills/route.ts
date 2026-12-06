@@ -1,3 +1,7 @@
+/**
+ * Endpoints administrativos para listagem e criação de habilidades técnicas (`GET`/`POST /api/admin/skills`).
+ * Exigem autenticação administrativa e atualizam a rota pública `/competencias`.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminSession } from '@/lib/auth/serverAuth';
@@ -9,6 +13,7 @@ import {
 import { CreateSkillSchema } from '@/schemas/cms';
 import { extractClientIp, hashIpForPrivacy } from '@/lib/rateLimit';
 
+/** Lista as competências técnicas cadastradas no CMS. */
 export async function GET(req: NextRequest) {
   const session = await getAdminSession(req);
   if (!session) {

@@ -11,7 +11,7 @@
 
 export const OFFICIAL_ADMIN_EMAIL = 'reis.elias.ribeiro@gmail.com';
 export const PUBLIC_CONTACT_ONLY_EMAIL = 'elias.re_is@hotmail.com';
-export const OFFICIAL_PRODUCTION_SITE_URL = 'https://curriculo-v3-admin.vercel.app';
+export const OFFICIAL_PRODUCTION_SITE_URL = 'https://frontend-three-khaki-46.vercel.app';
 
 export type ConfigVarStatus = 'CONFIGURADA' | 'AUSENTE' | 'INVÁLIDA';
 
@@ -334,7 +334,7 @@ export function getEnvironmentDiagnostics(): EnvironmentDiagnosticReport {
   const authConfig = getAuthConfig();
 
   return {
-    projectTarget: 'curriculo-v3-admin',
+    projectTarget: 'frontend',
     environment: process.env.VERCEL_ENV || process.env.NODE_ENV || 'development',
     variables: {
       GOOGLE_CLIENT_ID: clientIdStatus,

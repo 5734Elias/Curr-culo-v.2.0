@@ -16,6 +16,7 @@ interface ProjectSlugPageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** Gera os parâmetros estáticos (`slug`) para pré-renderização dos estudos de caso. */
 export async function generateStaticParams() {
   const projects = await getPublishedProjects();
   return projects.map((p) => ({
@@ -23,6 +24,7 @@ export async function generateStaticParams() {
   }));
 }
 
+/** Gera metadados dinâmicos (título, descrição e OpenGraph) para cada estudo de caso. */
 export async function generateMetadata({ params }: ProjectSlugPageProps): Promise<Metadata> {
   const { slug } = await params;
   const projects = await getPublishedProjects();
@@ -91,7 +93,7 @@ export default async function ProjectDetailPage({ params }: ProjectSlugPageProps
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0d1515] text-[#dce4e4]">
+    <div className="min-h-screen flex flex-col bg-background text-text-primary">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -104,22 +106,22 @@ export default async function ProjectDetailPage({ params }: ProjectSlugPageProps
 
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
         {/* Breadcrumb de Navegação Acessível */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-[#849495]">
-          <Link href="/" className="hover:text-[#00f2ff] transition-colors">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-text-muted">
+          <Link href="/" className="hover:text-cyber-blue transition-colors">
             Início
           </Link>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <Link href="/projetos" className="hover:text-[#00f2ff] transition-colors">
+          <Link href="/projetos" className="hover:text-cyber-blue transition-colors">
             Projetos
           </Link>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <span className="text-[#00f2ff] truncate max-w-xs sm:max-w-md font-semibold" aria-current="page">
+          <span className="text-cyber-blue truncate max-w-xs sm:max-w-md font-semibold" aria-current="page">
             {project.title}
           </span>
         </nav>
 
         {/* Header do Estudo de Caso */}
-        <div className="space-y-4 border-b border-[#3a494b]/80 pb-8">
+        <div className="space-y-4 border-b border-outline-variant/80 pb-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
@@ -128,15 +130,15 @@ export default async function ProjectDetailPage({ params }: ProjectSlugPageProps
                 </Badge>
               ))}
             </div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[0.25rem] bg-[#00f2ff]/10 border border-[#00f2ff]/30 text-[11px] font-mono text-[#00f2ff]">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[0.25rem] bg-cyber-blue/10 border border-cyber-blue/30 text-[11px] font-mono text-cyber-blue">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Estudo de Caso Prático</span>
             </div>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#dce4e4] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight">
             {project.title}
           </h1>
-          <p className="text-base text-[#b9cacb] max-w-3xl leading-relaxed">
+          <p className="text-base text-text-muted max-w-3xl leading-relaxed">
             {project.summary}
           </p>
         </div>
@@ -147,27 +149,27 @@ export default async function ProjectDetailPage({ params }: ProjectSlugPageProps
           <div className="lg:col-span-8 space-y-8">
             <Card hoverEffect={false}>
               <CardHeader>
-                <CardTitle className="text-base text-[#00f2ff]">Contexto & Motivação</CardTitle>
+                <CardTitle className="text-base text-cyber-blue">Contexto & Motivação</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm text-[#b9cacb] leading-relaxed">
+              <CardContent className="text-sm text-text-muted leading-relaxed">
                 {project.context}
               </CardContent>
             </Card>
 
             <Card hoverEffect={false}>
               <CardHeader>
-                <CardTitle className="text-base text-[#ffb4ab]">O Problema Enfrentado</CardTitle>
+                <CardTitle className="text-base text-[#ffb4ab] [.light_&]:text-rose-700">O Problema Enfrentado</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm text-[#b9cacb] leading-relaxed">
+              <CardContent className="text-sm text-text-muted leading-relaxed">
                 {project.problem}
               </CardContent>
             </Card>
 
             <Card hoverEffect={false}>
               <CardHeader>
-                <CardTitle className="text-base text-[#c0c1ff]">A Solução Desenvolvida</CardTitle>
+                <CardTitle className="text-base text-electric-indigo">A Solução Desenvolvida</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm text-[#b9cacb] leading-relaxed">
+              <CardContent className="text-sm text-text-muted leading-relaxed">
                 {project.solution}
               </CardContent>
             </Card>
@@ -175,16 +177,16 @@ export default async function ProjectDetailPage({ params }: ProjectSlugPageProps
             {/* Arquitetura */}
             <Card hoverEffect={false}>
               <CardHeader>
-                <CardTitle className="text-base text-[#00f2ff] flex items-center gap-2">
+                <CardTitle className="text-base text-cyber-blue flex items-center gap-2">
                   <Server className="w-5 h-5" />
                   <span>Componentes da Arquitetura</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-2.5 text-xs sm:text-sm text-[#b9cacb]">
+                <ul className="space-y-2.5 text-xs sm:text-sm text-text-muted">
                   {project.architecture.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 bg-[#151d1e] p-3 rounded-[0.25rem] border border-[#3a494b]">
-                      <span className="text-[#00f2ff] font-mono shrink-0">[{i + 1}]</span>
+                    <li key={i} className="flex items-start gap-2 bg-surface-low p-3 rounded-[0.25rem] border border-outline-variant">
+                      <span className="text-cyber-blue font-mono shrink-0">[{i + 1}]</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -196,16 +198,16 @@ export default async function ProjectDetailPage({ params }: ProjectSlugPageProps
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Card hoverEffect={false}>
                 <CardHeader>
-                  <CardTitle className="text-sm text-[#ffb4ab] flex items-center gap-2">
+                  <CardTitle className="text-sm text-[#ffb4ab] [.light_&]:text-rose-700 flex items-center gap-2">
                     <Lock className="w-4 h-4" />
                     Controles de Segurança
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2 text-xs text-[#b9cacb]">
+                  <ul className="space-y-2 text-xs text-text-muted">
                     {project.securityControls.map((sec, i) => (
                       <li key={i} className="flex items-start gap-1.5">
-                        <span className="text-[#ffb4ab] font-mono">•</span>
+                        <span className="text-[#ffb4ab] [.light_&]:text-rose-700 font-mono">•</span>
                         <span>{sec}</span>
                       </li>
                     ))}
@@ -215,16 +217,16 @@ export default async function ProjectDetailPage({ params }: ProjectSlugPageProps
 
               <Card hoverEffect={false}>
                 <CardHeader>
-                  <CardTitle className="text-sm text-[#74f5ff] flex items-center gap-2">
+                  <CardTitle className="text-sm text-cyber-blue flex items-center gap-2">
                     <TestTube className="w-4 h-4" />
                     Validação & Testes
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2 text-xs text-[#b9cacb]">
+                  <ul className="space-y-2 text-xs text-text-muted">
                     {project.testing.map((test, i) => (
                       <li key={i} className="flex items-start gap-1.5">
-                        <span className="text-[#74f5ff] font-mono">•</span>
+                        <span className="text-cyber-blue font-mono">•</span>
                         <span>{test}</span>
                       </li>
                     ))}
@@ -238,16 +240,16 @@ export default async function ProjectDetailPage({ params }: ProjectSlugPageProps
           <div className="lg:col-span-4 space-y-6">
             <Card activeGlow>
               <CardHeader>
-                <CardTitle className="text-base text-[#00f2ff] flex items-center gap-2">
+                <CardTitle className="text-base text-cyber-blue flex items-center gap-2">
                   <CheckCircle className="w-5 h-5" />
                   Destaques Técnicos da Solução
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 {project.outcomes.map((outcome) => (
-                  <div key={outcome.label} className="p-3 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] space-y-2">
-                    <span className="text-xs font-semibold text-[#00f2ff] block font-mono">{outcome.label}</span>
-                    <p className="text-xs text-[#dce4e4] leading-relaxed">{outcome.value}</p>
+                  <div key={outcome.label} className="p-3 rounded-[0.25rem] bg-surface-low border border-outline-variant space-y-2">
+                    <span className="text-xs font-semibold text-cyber-blue block font-mono">{outcome.label}</span>
+                    <p className="text-xs text-text-primary leading-relaxed">{outcome.value}</p>
                   </div>
                 ))}
               </CardContent>
@@ -255,7 +257,7 @@ export default async function ProjectDetailPage({ params }: ProjectSlugPageProps
 
             <Card hoverEffect={false}>
               <CardHeader>
-                <CardTitle className="text-base text-[#dce4e4]">Links & Artefatos</CardTitle>
+                <CardTitle className="text-base text-text-primary">Links & Artefatos</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 {project.links.map((link) => (

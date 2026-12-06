@@ -16,6 +16,10 @@ interface Props {
   initialProjects: ProjectCase[];
 }
 
+/**
+ * Listagem interativa de Projetos e Estudos de Caso (Client Component).
+ * Suporta filtragem por domínio tecnológico e exibe `EmptyState` quando sem resultados.
+ */
 export function ProjetosClientView({ initialProjects }: Props) {
   const [selectedDomain, setSelectedDomain] = useState<string>('todos');
 
@@ -28,7 +32,7 @@ export function ProjetosClientView({ initialProjects }: Props) {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0d1515] text-[#dce4e4]">
+    <div className="min-h-screen flex flex-col bg-background text-text-primary">
       <Navbar />
 
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
@@ -39,8 +43,8 @@ export function ProjetosClientView({ initialProjects }: Props) {
         />
 
         {/* Filtros Nomeados */}
-        <div className="flex flex-wrap items-center gap-3 border-b border-[#3a494b]/60 pb-6">
-          <span className="text-xs font-mono text-[#849495] uppercase tracking-wider mr-2">
+        <div className="flex flex-wrap items-center gap-3 border-b border-outline-variant/60 pb-6">
+          <span className="text-xs font-mono text-text-muted uppercase tracking-wider mr-2">
             Filtrar por Domínio:
           </span>
           <Button
@@ -84,7 +88,7 @@ export function ProjetosClientView({ initialProjects }: Props) {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {filteredProjects.map((project) => (
-              <Card key={project.slug} hoverEffect className="flex flex-col justify-between h-full bg-[#192122]/90 border border-[#3a494b]">
+              <Card key={project.slug} hoverEffect className="flex flex-col justify-between h-full bg-surface-container/90 border border-outline-variant">
                 <div>
                   <CardHeader>
                     <div className="flex flex-wrap gap-2 mb-3">
@@ -102,20 +106,20 @@ export function ProjetosClientView({ initialProjects }: Props) {
 
                   <CardContent className="space-y-4 pt-2">
                     <div className="space-y-1.5">
-                      <span className="text-[11px] font-mono text-[#00f2ff] block uppercase tracking-wider">
+                      <span className="text-[11px] font-mono text-cyber-blue block uppercase tracking-wider">
                         Resultados Medidos:
                       </span>
                       {project.outcomes.map((outcome) => (
-                        <div key={outcome.label} className="flex justify-between text-xs font-mono text-[#b9cacb]">
+                        <div key={outcome.label} className="flex justify-between text-xs font-mono text-text-muted">
                           <span>{outcome.label}:</span>
-                          <span className="text-[#00f2ff] font-semibold">{outcome.value}</span>
+                          <span className="text-cyber-blue font-semibold">{outcome.value}</span>
                         </div>
                       ))}
                     </div>
                   </CardContent>
                 </div>
 
-                <CardFooter className="pt-4 border-t border-[#3a494b]/60">
+                <CardFooter className="pt-4 border-t border-outline-variant/60">
                   <Link href={`/projetos/${project.slug}`} className="w-full">
                     <Button variant="primary" size="sm" className="w-full" rightIcon={<ArrowRight className="w-4 h-4" />}>
                       Abrir Estudo de Caso

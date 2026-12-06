@@ -1,3 +1,8 @@
+/**
+ * Folha de estilos global (Tailwind CSS v4).
+ * Define tokens semânticos dos temas escuro (`:root`) e claro (`html.light`),
+ * utilitários de superfície em 3 níveis, foco acessível, redução de movimento e impressão.
+ */
 @import "tailwindcss";
 
 :root {
@@ -12,6 +17,8 @@
   --primary: #00f2ff;
   --primary-light: #e1fdff;
   --primary-dark: #006a71;
+  --primary-fg: #00363a;
+  --primary-hover: #74f5ff;
   --secondary: #c0c1ff;
   --secondary-container: #3131c0;
   
@@ -32,16 +39,18 @@ html.light {
   --surface-high: #cbd5e1;
   --surface-highest: #94a3b8;
   
-  --primary: #007a87;
-  --primary-light: #00a3b4;
+  --primary: #006873;
+  --primary-light: #008291;
   --primary-dark: #004d55;
+  --primary-fg: #ffffff;
+  --primary-hover: #00525b;
   --secondary: #4338ca;
   --secondary-container: #312e81;
   
   --text-primary: #0f172a;
   --text-muted: #475569;
   
-  --outline: #94a3b8;
+  --outline: #64748b;
   --outline-variant: #cbd5e1;
 }
 
@@ -57,6 +66,8 @@ html.light {
   --color-cyber-blue: var(--primary);
   --color-cyber-blue-light: var(--primary-light);
   --color-cyber-blue-dark: var(--primary-dark);
+  --color-cyber-blue-fg: var(--primary-fg);
+  --color-cyber-blue-hover: var(--primary-hover);
   --color-electric-indigo: var(--secondary);
   
   --color-text-primary: var(--text-primary);
@@ -149,13 +160,13 @@ html.light .glass-panel {
   }
 }
 
-/* Accessibility Focus Ring */
+/* Anel de foco visível para navegação por teclado (WCAG 2.2 AA) */
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 
-/* Respect Prefers Reduced Motion */
+/* Respeita preferência de redução de movimento do sistema operacional */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -168,7 +179,7 @@ html.light .glass-panel {
   }
 }
 
-/* Media Print Rules for PDF Generation */
+/* Regras de impressão para geração limpa de PDF em /curriculo */
 @media print {
   body {
     background-color: #ffffff !important;

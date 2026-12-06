@@ -1,3 +1,7 @@
+/**
+ * Endpoints administrativos para atualização, publicação e exclusão de habilidade técnica
+ * (`PUT`/`PATCH`/`DELETE /api/admin/skills/[id]`).
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminSession } from '@/lib/auth/serverAuth';
@@ -13,6 +17,7 @@ interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
+/** Atualiza os dados de uma habilidade técnica no CMS. */
 export async function PUT(req: NextRequest, { params }: RouteContext) {
   const session = await getAdminSession(req);
   if (!session) {

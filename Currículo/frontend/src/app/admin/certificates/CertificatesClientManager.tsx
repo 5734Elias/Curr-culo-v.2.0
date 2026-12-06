@@ -1,5 +1,9 @@
 'use client';
 
+/**
+ * Gerenciador interativo de certificados no painel CMS (Client Component).
+ * Permite busca, filtragem, criação, edição, alternância de publicação e exclusão via APIs `/api/admin/certificates`.
+ */
 import React, { useState, useMemo } from 'react';
 import { AdminCertificateRecord } from '@/services/cmsDataService';
 import {

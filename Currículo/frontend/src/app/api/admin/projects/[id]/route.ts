@@ -1,3 +1,7 @@
+/**
+ * Endpoints administrativos para edição, publicação e exclusão de projeto específico
+ * (`PUT`/`PATCH`/`DELETE /api/admin/projects/[id]`).
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminSession } from '@/lib/auth/serverAuth';
@@ -13,6 +17,7 @@ interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
+/** Atualiza os campos de um estudo de caso de projeto no CMS. */
 export async function PUT(req: NextRequest, { params }: RouteContext) {
   const session = await getAdminSession(req);
   if (!session) {

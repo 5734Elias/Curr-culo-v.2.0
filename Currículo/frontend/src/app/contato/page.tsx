@@ -15,6 +15,11 @@ import { GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
 const DEFAULT_SUBJECT = 'Oportunidade Profissional / Contato via Portfólio';
 const DEFAULT_BODY_INTRO = 'Olá Elias,\n\nAcessei seu portfólio profissional e gostaria de conversar sobre ';
 
+/**
+ * Página de Contato (Client Component).
+ * Apresenta canais diretos (WhatsApp, Telegram, E-mail, LinkedIn, GitHub) e formulário
+ * com validação Zod, suporte condicional à API `/api/contact` e fallback seguro `mailto:`.
+ */
 export default function ContatoPage() {
   const apiEnabled = isContactApiEnabled();
 
@@ -127,7 +132,7 @@ export default function ContatoPage() {
   const preparedMailtoHref = buildMailtoHref();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0d1515] text-[#dce4e4]">
+    <div className="min-h-screen flex flex-col bg-background text-text-primary">
       <Navbar />
 
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
@@ -140,33 +145,33 @@ export default function ContatoPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Card Principal de Contato */}
           <div className="lg:col-span-7">
-            <Card hoverEffect={false} className="bg-[#192122]/90 border border-[#3a494b]">
+            <Card hoverEffect={false} className="bg-surface-container/90 border border-outline-variant">
               <CardHeader>
-                <CardTitle className="text-lg text-[#dce4e4]">
+                <CardTitle className="text-lg text-text-primary">
                   {apiEnabled ? 'Enviar Mensagem Direta' : 'Preparar & Enviar E-mail'}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 {!apiEnabled && (
-                  <div className="mb-6 p-4 rounded-[0.25rem] bg-[#00f2ff]/10 border border-[#00f2ff]/30 text-xs text-[#dce4e4] space-y-2">
-                    <div className="flex items-center gap-2 font-mono font-bold text-[#00f2ff]">
+                  <div className="mb-6 p-4 rounded-[0.25rem] bg-cyber-blue/10 border border-cyber-blue/30 text-xs text-text-primary space-y-2">
+                    <div className="flex items-center gap-2 font-mono font-bold text-cyber-blue">
                       <Mail className="w-4 h-4 shrink-0" />
                       <span>Abertura no seu aplicativo de e-mail</span>
                     </div>
-                    <p className="text-[#b9cacb] leading-relaxed">
-                      Ao clicar em <strong className="text-[#dce4e4]">Enviar e-mail</strong>, o aplicativo de e-mail padrão do seu dispositivo será aberto diretamente para{' '}
-                      <span className="font-mono text-[#00f2ff]">{PROFILE.email}</span> com o assunto e a mensagem preparados. Nenhum dado digitado abaixo é transmitido ou armazenado em servidores externos.
+                    <p className="text-text-muted leading-relaxed">
+                      Ao clicar em <strong className="text-text-primary">Enviar e-mail</strong>, o aplicativo de e-mail padrão do seu dispositivo será aberto diretamente para{' '}
+                      <span className="font-mono text-cyber-blue">{PROFILE.email}</span> com o assunto e a mensagem preparados. Nenhum dado digitado abaixo é transmitido ou armazenado em servidores externos.
                     </p>
                   </div>
                 )}
 
                 {successMessage ? (
-                  <div className="p-6 rounded-[0.25rem] bg-[#00f2ff]/10 border border-[#00f2ff]/30 text-[#00f2ff] space-y-3">
+                  <div className="p-6 rounded-[0.25rem] bg-cyber-blue/10 border border-cyber-blue/30 text-cyber-blue space-y-3">
                     <div className="flex items-center gap-2 font-bold text-sm">
                       <CheckCircle className="w-5 h-5" />
                       <span>{successMessage}</span>
                     </div>
-                    <p className="text-xs text-[#b9cacb]">
+                    <p className="text-xs text-text-muted">
                       Obrigado pelo contato! Responderei no e-mail informado o mais rápido possível.
                     </p>
                     <Button
@@ -181,7 +186,7 @@ export default function ContatoPage() {
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                     {errorMessage && (
-                      <div className="p-4 rounded-[0.25rem] bg-[#ffb4ab]/10 border border-[#ffb4ab]/30 text-[#ffb4ab] text-xs space-y-3">
+                      <div className="p-4 rounded-[0.25rem] bg-[#ffb4ab]/10 [.light_&]:bg-rose-50 border border-[#ffb4ab]/30 [.light_&]:border-rose-300 text-[#ffb4ab] [.light_&]:text-rose-700 text-xs space-y-3">
                         <div className="flex items-start gap-2">
                           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                           <span>{errorMessage}</span>
@@ -189,7 +194,7 @@ export default function ContatoPage() {
                         <div>
                           <a
                             href={preparedMailtoHref}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[0.25rem] bg-[#00f2ff]/20 hover:bg-[#00f2ff]/30 border border-[#00f2ff]/40 text-[#00f2ff] font-medium transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[0.25rem] bg-cyber-blue/20 hover:bg-cyber-blue/30 border border-cyber-blue/40 text-cyber-blue font-medium transition-colors"
                           >
                             <Mail className="w-3.5 h-3.5" />
                             <span>Enviar diretamente pelo seu e-mail</span>
@@ -212,7 +217,7 @@ export default function ContatoPage() {
 
                     {/* Nome */}
                     <div className="space-y-1">
-                      <label htmlFor="name" className="text-xs font-mono text-[#b9cacb] block">
+                      <label htmlFor="name" className="text-xs font-mono text-text-muted block">
                         Seu Nome {apiEnabled ? '*' : '(opcional para compor a mensagem)'}
                       </label>
                       <input
@@ -223,15 +228,15 @@ export default function ContatoPage() {
                         maxLength={100}
                         value={formData.name || ''}
                         onChange={handleChange}
-                        className="w-full px-3 py-2 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] text-xs text-[#dce4e4] focus:outline-none focus:border-[#00f2ff]"
+                        className="w-full px-3 py-2 rounded-[0.25rem] bg-surface-low border border-outline-variant text-xs text-text-primary focus:outline-none focus:border-cyber-blue"
                         placeholder="Ex: Maria Silva"
                       />
-                      {errors.name && <span className="text-[11px] text-[#ffb4ab] block">{errors.name}</span>}
+                      {errors.name && <span className="text-[11px] text-[#ffb4ab] [.light_&]:text-rose-700 block">{errors.name}</span>}
                     </div>
 
                     {/* E-mail */}
                     <div className="space-y-1">
-                      <label htmlFor="email" className="text-xs font-mono text-[#b9cacb] block">
+                      <label htmlFor="email" className="text-xs font-mono text-text-muted block">
                         Seu E-mail {apiEnabled ? '*' : '(opcional)'}
                       </label>
                       <input
@@ -242,15 +247,15 @@ export default function ContatoPage() {
                         maxLength={254}
                         value={formData.email || ''}
                         onChange={handleChange}
-                        className="w-full px-3 py-2 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] text-xs text-[#dce4e4] focus:outline-none focus:border-[#00f2ff]"
+                        className="w-full px-3 py-2 rounded-[0.25rem] bg-surface-low border border-outline-variant text-xs text-text-primary focus:outline-none focus:border-cyber-blue"
                         placeholder="Ex: maria@empresa.com"
                       />
-                      {errors.email && <span className="text-[11px] text-[#ffb4ab] block">{errors.email}</span>}
+                      {errors.email && <span className="text-[11px] text-[#ffb4ab] [.light_&]:text-rose-700 block">{errors.email}</span>}
                     </div>
 
                     {/* Assunto */}
                     <div className="space-y-1">
-                      <label htmlFor="subject" className="text-xs font-mono text-[#b9cacb] block">
+                      <label htmlFor="subject" className="text-xs font-mono text-text-muted block">
                         Assunto {apiEnabled ? '*' : '(opcional)'}
                       </label>
                       <input
@@ -261,15 +266,15 @@ export default function ContatoPage() {
                         maxLength={150}
                         value={formData.subject || ''}
                         onChange={handleChange}
-                        className="w-full px-3 py-2 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] text-xs text-[#dce4e4] focus:outline-none focus:border-[#00f2ff]"
+                        className="w-full px-3 py-2 rounded-[0.25rem] bg-surface-low border border-outline-variant text-xs text-text-primary focus:outline-none focus:border-cyber-blue"
                         placeholder="Ex: Oportunidade de Projeto / Vaga Desenvolvedor"
                       />
-                      {errors.subject && <span className="text-[11px] text-[#ffb4ab] block">{errors.subject}</span>}
+                      {errors.subject && <span className="text-[11px] text-[#ffb4ab] [.light_&]:text-rose-700 block">{errors.subject}</span>}
                     </div>
 
                     {/* Mensagem */}
                     <div className="space-y-1">
-                      <label htmlFor="message" className="text-xs font-mono text-[#b9cacb] block">
+                      <label htmlFor="message" className="text-xs font-mono text-text-muted block">
                         Sua Mensagem {apiEnabled ? '*' : '(opcional)'}
                       </label>
                       <textarea
@@ -280,10 +285,10 @@ export default function ContatoPage() {
                         maxLength={2000}
                         value={formData.message || ''}
                         onChange={handleChange}
-                        className="w-full px-3 py-2 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] text-xs text-[#dce4e4] focus:outline-none focus:border-[#00f2ff] resize-y"
+                        className="w-full px-3 py-2 rounded-[0.25rem] bg-surface-low border border-outline-variant text-xs text-text-primary focus:outline-none focus:border-cyber-blue resize-y"
                         placeholder="Escreva os detalhes da proposta ou clique diretamente em Enviar e-mail..."
                       />
-                      {errors.message && <span className="text-[11px] text-[#ffb4ab] block">{errors.message}</span>}
+                      {errors.message && <span className="text-[11px] text-[#ffb4ab] [.light_&]:text-rose-700 block">{errors.message}</span>}
                     </div>
 
                     {apiEnabled && (
@@ -297,11 +302,11 @@ export default function ContatoPage() {
                             onChange={handleChange}
                             className="mt-0.5 accent-[#00f2ff]"
                           />
-                          <label htmlFor="consent" className="text-[11px] text-[#b9cacb]">
+                          <label htmlFor="consent" className="text-[11px] text-text-muted">
                             Concordo em fornecer meu e-mail e nome para comunicação direta referente a este contato.
                           </label>
                         </div>
-                        {errors.consent && <span className="text-[11px] text-[#ffb4ab] block">{errors.consent}</span>}
+                        {errors.consent && <span className="text-[11px] text-[#ffb4ab] [.light_&]:text-rose-700 block">{errors.consent}</span>}
                       </>
                     )}
 
@@ -319,7 +324,7 @@ export default function ContatoPage() {
                     ) : (
                       <a
                         href={preparedMailtoHref}
-                        className="inline-flex items-center justify-center font-medium transition-all duration-200 rounded-[0.25rem] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00f2ff] bg-gradient-to-r from-[#00f2ff] to-[#00dbe7] text-[#00363a] hover:brightness-110 shadow-[0_0_20px_rgba(0,242,255,0.2)] font-bold px-5 py-2.5 text-sm min-h-[44px] gap-2 w-full"
+                        className="inline-flex items-center justify-center font-medium transition-all duration-200 rounded-[0.25rem] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue bg-gradient-to-r from-[#00f2ff] to-[#00dbe7] text-cyber-blue-fg hover:brightness-110 shadow-[0_0_20px_rgba(0,242,255,0.2)] font-bold px-5 py-2.5 text-sm min-h-[44px] gap-2 w-full"
                       >
                         <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>Enviar e-mail</span>
@@ -334,12 +339,12 @@ export default function ContatoPage() {
 
           {/* Canais Diretos de Contato (WhatsApp, Telegram, E-mail, LinkedIn e GitHub) */}
           <div className="lg:col-span-5 space-y-6">
-            <Card hoverEffect={false} className="bg-[#192122] border border-[#3a494b]">
+            <Card hoverEffect={false} className="bg-surface-container border border-outline-variant">
               <CardHeader>
-                <CardTitle className="text-base text-[#00f2ff]">Canais Diretos de Contato</CardTitle>
+                <CardTitle className="text-base text-cyber-blue">Canais Diretos de Contato</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-xs text-[#b9cacb] leading-relaxed">
+                <p className="text-xs text-text-muted leading-relaxed">
                   Você também pode iniciar uma conversa pelo WhatsApp ou Telegram, abrir seu aplicativo de e-mail ou acessar minhas redes profissionais:
                 </p>
 
@@ -349,12 +354,11 @@ export default function ContatoPage() {
                     href={WHATSAPP_CONTACT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`WhatsApp — Conversar agora no número ${PROFILE.phone}`}
-                    className="flex items-center gap-3 p-3 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] hover:border-[#00f2ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00f2ff] text-[#dce4e4] transition-colors min-h-[44px]"
+                    className="flex items-center gap-3 p-3 rounded-[0.25rem] bg-surface-low border border-outline-variant hover:border-cyber-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue text-text-primary transition-colors min-h-[44px]"
                   >
-                    <MessageCircle className="w-5 h-5 text-[#00f2ff] shrink-0" aria-hidden="true" />
+                    <MessageCircle className="w-5 h-5 text-cyber-blue shrink-0" aria-hidden="true" />
                     <div>
-                      <span className="text-[10px] text-[#849495] block">WHATSAPP — CONVERSAR AGORA:</span>
+                      <span className="text-[10px] text-text-muted block">WHATSAPP — CONVERSAR AGORA:</span>
                       <span className="font-semibold">{PROFILE.phone}</span>
                     </div>
                   </a>
@@ -364,12 +368,11 @@ export default function ContatoPage() {
                     href={TELEGRAM_CONTACT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Telegram — Enviar mensagem para o número ${PROFILE.phone}`}
-                    className="flex items-center gap-3 p-3 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] hover:border-[#00f2ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00f2ff] text-[#dce4e4] transition-colors min-h-[44px]"
+                    className="flex items-center gap-3 p-3 rounded-[0.25rem] bg-surface-low border border-outline-variant hover:border-cyber-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue text-text-primary transition-colors min-h-[44px]"
                   >
-                    <Send className="w-5 h-5 text-[#00f2ff] shrink-0" aria-hidden="true" />
+                    <Send className="w-5 h-5 text-cyber-blue shrink-0" aria-hidden="true" />
                     <div>
-                      <span className="text-[10px] text-[#849495] block">TELEGRAM — ENVIAR MENSAGEM:</span>
+                      <span className="text-[10px] text-text-muted block">TELEGRAM — ENVIAR MENSAGEM:</span>
                       <span className="font-semibold">{PROFILE.phone}</span>
                     </div>
                   </a>
@@ -379,12 +382,11 @@ export default function ContatoPage() {
                     href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(
                       DEFAULT_SUBJECT
                     )}&body=${encodeURIComponent(DEFAULT_BODY_INTRO)}`}
-                    aria-label={`E-mail — Preparar e enviar e-mail para ${PROFILE.email}`}
-                    className="flex items-center gap-3 p-3 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] hover:border-[#00f2ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00f2ff] text-[#dce4e4] transition-colors min-h-[44px]"
+                    className="flex items-center gap-3 p-3 rounded-[0.25rem] bg-surface-low border border-outline-variant hover:border-cyber-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue text-text-primary transition-colors min-h-[44px]"
                   >
-                    <Mail className="w-5 h-5 text-[#00f2ff] shrink-0" aria-hidden="true" />
+                    <Mail className="w-5 h-5 text-cyber-blue shrink-0" aria-hidden="true" />
                     <div>
-                      <span className="text-[10px] text-[#849495] block">E-MAIL — PREPARAR E ENVIAR E-MAIL:</span>
+                      <span className="text-[10px] text-text-muted block">E-MAIL — PREPARAR E ENVIAR E-MAIL:</span>
                       <span className="font-semibold">{PROFILE.email}</span>
                     </div>
                   </a>
@@ -394,12 +396,11 @@ export default function ContatoPage() {
                     href={PROFILE.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="LinkedIn — Perfil profissional de Elias Ribeiro dos Reis"
-                    className="flex items-center gap-3 p-3 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] hover:border-[#00f2ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00f2ff] text-[#dce4e4] transition-colors min-h-[44px]"
+                    className="flex items-center gap-3 p-3 rounded-[0.25rem] bg-surface-low border border-outline-variant hover:border-cyber-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue text-text-primary transition-colors min-h-[44px]"
                   >
-                    <LinkedinIcon className="w-5 h-5 text-[#00f2ff] shrink-0" aria-hidden="true" />
+                    <LinkedinIcon className="w-5 h-5 text-cyber-blue shrink-0" aria-hidden="true" />
                     <div>
-                      <span className="text-[10px] text-[#849495] block">LINKEDIN — PERFIL PROFISSIONAL:</span>
+                      <span className="text-[10px] text-text-muted block">LINKEDIN — PERFIL PROFISSIONAL:</span>
                       <span className="font-semibold">elias-ribeiro-dos-reis-3b289a43</span>
                     </div>
                   </a>
@@ -409,12 +410,11 @@ export default function ContatoPage() {
                     href={PROFILE.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="GitHub — Projetos e repositórios de 5734Elias"
-                    className="flex items-center gap-3 p-3 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] hover:border-[#00f2ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00f2ff] text-[#dce4e4] transition-colors min-h-[44px]"
+                    className="flex items-center gap-3 p-3 rounded-[0.25rem] bg-surface-low border border-outline-variant hover:border-cyber-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue text-text-primary transition-colors min-h-[44px]"
                   >
-                    <GithubIcon className="w-5 h-5 text-[#00f2ff] shrink-0" aria-hidden="true" />
+                    <GithubIcon className="w-5 h-5 text-cyber-blue shrink-0" aria-hidden="true" />
                     <div>
-                      <span className="text-[10px] text-[#849495] block">GITHUB — PROJETOS E REPOSITÓRIOS:</span>
+                      <span className="text-[10px] text-text-muted block">GITHUB — PROJETOS E REPOSITÓRIOS:</span>
                       <span className="font-semibold">5734Elias</span>
                     </div>
                   </a>
@@ -422,8 +422,8 @@ export default function ContatoPage() {
               </CardContent>
             </Card>
 
-            <div className="p-4 rounded-[0.25rem] bg-[#151d1e] border border-[#3a494b] space-y-2 text-xs text-[#b9cacb]">
-              <div className="flex items-center gap-2 text-[#00f2ff] font-mono text-xs uppercase font-bold">
+            <div className="p-4 rounded-[0.25rem] bg-surface-low border border-outline-variant space-y-2 text-xs text-text-muted">
+              <div className="flex items-center gap-2 text-cyber-blue font-mono text-xs uppercase font-bold">
                 <Lock className="w-4 h-4" />
                 <span>Privacidade Garantida</span>
               </div>

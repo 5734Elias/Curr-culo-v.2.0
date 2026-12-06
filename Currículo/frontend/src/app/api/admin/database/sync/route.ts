@@ -1,3 +1,7 @@
+/**
+ * Endpoints administrativos de backup e sincronização idempotente do banco PostgreSQL
+ * (`GET`/`POST /api/admin/database/sync`). Exigem sessão administrativa válida.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminSession } from '@/lib/auth/serverAuth';
@@ -8,6 +12,7 @@ import {
   exportCmsBackupSnapshot,
 } from '@/services/cmsDataService';
 
+/** Exporta snapshot JSON de backup do CMS com cabeçalhos `no-store`. */
 export async function GET(req: NextRequest) {
   const session = await getAdminSession(req);
   if (!session) {

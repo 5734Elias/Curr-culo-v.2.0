@@ -1,12 +1,17 @@
 import React from 'react';
 import { clsx } from 'clsx';
 
+/** Propriedades do container `Card` baseado nos 3 níveis de elevação do `DESIGN.md`. */
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Nível de superfície (`informative`, `featured` ou `interactive`). */
   surfaceTier?: 'informative' | 'featured' | 'interactive';
+  /** Ativa transição de destaque no hover em dispositivos com ponteiro. */
   hoverEffect?: boolean;
+  /** Destaca a borda com halo ciano indicando seleção ativa. */
   activeGlow?: boolean;
 }
 
+/** Container de conteúdo em camadas alinhado aos tokens de superfície do sistema. */
 export const Card: React.FC<CardProps> = ({
   children,
   className,
@@ -16,9 +21,9 @@ export const Card: React.FC<CardProps> = ({
   ...props
 }) => {
   const tierClasses = {
-    informative: 'surface-tier-1 rounded-[0.25rem] p-6 relative overflow-hidden text-[#dce4e4]',
-    featured: 'surface-tier-2 rounded-[0.25rem] p-6 relative overflow-hidden text-[#dce4e4]',
-    interactive: 'surface-tier-3 rounded-[0.25rem] p-6 relative overflow-hidden text-[#dce4e4]',
+    informative: 'surface-tier-1 rounded-[0.25rem] p-6 relative overflow-hidden text-text-primary',
+    featured: 'surface-tier-2 rounded-[0.25rem] p-6 relative overflow-hidden text-text-primary',
+    interactive: 'surface-tier-3 rounded-[0.25rem] p-6 relative overflow-hidden text-text-primary',
   };
 
   return (
@@ -26,7 +31,7 @@ export const Card: React.FC<CardProps> = ({
       className={clsx(
         tierClasses[surfaceTier],
         hoverEffect && 'glass-panel-hover cursor-pointer',
-        activeGlow && 'border-[#00f2ff] shadow-[0_0_20px_rgba(0,242,255,0.25)]',
+        activeGlow && 'border-cyber-blue shadow-[0_0_20px_rgba(0,242,255,0.25)]',
         className
       )}
       {...props}
@@ -42,7 +47,7 @@ export const CardHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
   ...props
 }) => {
   return (
-    <div className={clsx('pb-4 mb-4 border-b border-[#3a494b]/60', className)} {...props}>
+    <div className={clsx('pb-4 mb-4 border-b border-outline-variant/60', className)} {...props}>
       {children}
     </div>
   );
@@ -55,7 +60,7 @@ export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({
 }) => {
   return (
     <h3
-      className={clsx('text-lg font-semibold text-[#dce4e4] tracking-tight flex items-center gap-2', className)}
+      className={clsx('text-lg font-semibold text-text-primary tracking-tight flex items-center gap-2', className)}
       {...props}
     >
       {children}
@@ -69,7 +74,7 @@ export const CardDescription: React.FC<React.HTMLAttributes<HTMLParagraphElement
   ...props
 }) => {
   return (
-    <p className={clsx('text-xs text-[#b9cacb] mt-1 leading-relaxed', className)} {...props}>
+    <p className={clsx('text-xs text-text-muted mt-1 leading-relaxed', className)} {...props}>
       {children}
     </p>
   );
@@ -90,7 +95,7 @@ export const CardFooter: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => {
   return (
     <div
-      className={clsx('pt-4 mt-6 border-t border-[#3a494b]/60 flex items-center justify-between gap-4', className)}
+      className={clsx('pt-4 mt-6 border-t border-outline-variant/60 flex items-center justify-between gap-4', className)}
       {...props}
     >
       {children}

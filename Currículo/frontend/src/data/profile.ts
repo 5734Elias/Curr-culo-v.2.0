@@ -1,5 +1,13 @@
+/**
+ * Fonte única da verdade (Single Source of Truth) para dados biográficos,
+ * posicionamento profissional e canais de contato diretos de Elias Ribeiro dos Reis.
+ *
+ * Consumido por `layout.tsx`, páginas públicas (`/`, `/sobre`, `/contato`, `/curriculo`),
+ * `Footer.tsx` e testes de consistência (`validate-data-consistency.mjs`).
+ */
 import { ProfileData } from '@/types';
 
+/** Dados principais do perfil profissional exibido em todo o portfólio. */
 export const PROFILE: ProfileData = {
   name: 'Elias Ribeiro Dos Reis',
   role: 'Analista de Sistemas | Full Stack Developer | Java • Spring Boot • React',

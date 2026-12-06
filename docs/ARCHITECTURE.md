@@ -1,56 +1,49 @@
-# Arquitetura de Software — Portfólio Profissional v3.0
+# Arquitetura de Software — Portfólio Profissional v3.1
 
 **Autor:** Elias Ribeiro dos Reis  
-**Status:** Aprovado em Produção  
-**Versão:** 3.0.0  
+**Versão:** 3.1.0  
 
 ---
 
 ## 1. Visão Geral e Princípios Fundamentais
 
-O projeto foi concebido seguindo os princípios de engenharia de software contemporânea:
-- **Separação de Preocupações (SoC):** Isolamento entre camada de apresentação, serviços de negócio, validação e dados.
-- **Single Source of Truth (SSoT / DRY):** Dados pessoais, URLs sociais e metadados residem exclusivamente em `src/data/profile.ts`, consumidos dinamicamente por layouts, footers e JSON-LD.
-- **Fail-Safe & Graceful Degradation:** Na ausência de credenciais de serviços de e-mail, o sistema não simula falso sucesso; ele apresenta fallback transparente para o cliente de e-mail do usuário.
-- **Privacy & Security by Design:** Anonimização de dados de telemetria e IP em conformidade com a LGPD.
+- **Separação de Preocupações (SoC):** Isolamento entre rotas/páginas (`src/app`), componentes visuais (`src/components`), serviços (`src/services`), validação (`src/schemas`), segurança/utilitários (`src/lib`) e fonte factual (`src/data`).
+- **Single Source of Truth (SSoT):** Dados pessoais e canais oficiais residem em `src/data/profile.ts`; dados base auditados (76 cursos / 3.090,5h, 4 projetos, 7 experiências) servem de seed e fallback seguro.
+- **Resiliência Fail-Safe:** Se o PostgreSQL não estiver disponível, `cmsDataService.ts` retorna os dados estáticos auditados para o portfólio público sem erro 500.
+- **Zero Trust no CMS:** Painel `/admin` e endpoints `/api/admin/*` exigem sessão JWT (`HS256`) validada após Google OIDC com PKCE S256 e conferência de e-mail + `GOOGLE_ADMIN_SUB`.
 
 ---
 
-## 2. Diagrama de Camadas da Aplicação
+## 2. Diagrama de Arquitetura (Mermaid)
 
-```text
-[ Cliente Web / Navegador ]
-         │  (HTTPS / TLS 1.3)
-         ▼
-[ Camada de Roteamento Next.js 16 (App Router) ]
-   ├── Layout Global (HTML, Metadados Canônicos, Script Anti-FOUC de Tema)
-   ├── Páginas Estáticas (SSG):
-   │     /, /sobre, /experiencia, /competencias, /formacao, /curriculo
-   ├── Páginas Dinâmicas Pré-renderizadas (SSG):
-   │     /projetos/[slug] (via generateStaticParams)
-   └── API Serverless (Route Handler):
-         POST /api/contact
-               │
-               ▼
-[ Camada de Proteção & Segurança (src/lib/) ]
-   ├── extractClientIp (Sanitização de proxy e x-forwarded-for)
-   ├── hashIpForPrivacy (Anonimização SHA-256 com salt)
-   └── checkRateLimit (Controle de vazão por janela deslizante)
-               │
-               ▼
-[ Camada de Validação (src/schemas/) ]
-   └── ContactPayloadSchema (Validação estrita com Zod + Honeypot)
-               │
-               ▼
-[ Camada de Serviços (src/services/) ]
-   └── contactService.ts (Abstração de mensageria com Resend / Mock)
+```mermaid
+flowchart TD
+  User["Visitante / Administrador"] -->|HTTPS| Edge["Vercel Edge + Next.js Headers (CSP, HSTS)"]
+  Edge --> Public["Rotas Públicas (/, /sobre, /projetos, /formacao, /curriculo, /contato)"]
+  Edge --> Middleware["src/middleware.ts (/admin/*)"]
+  Middleware -->|Sem sessão| Login["/admin/login"]
+  Middleware -->|JWT válido| AdminUI["Painel CMS (/admin, /certificates, /projects, /skills)"]
+
+  Public --> CmsSvc["src/services/cmsDataService.ts"]
+  CmsSvc -->|Conectado| Prisma["Prisma ORM -> PostgreSQL"]
+  CmsSvc -->|Fallback Fail-Safe| StaticData["src/data/* (76 cursos, 4 projetos, 7 experiências)"]
+
+  Public --> ContactAPI["POST /api/contact"]
+  ContactAPI --> SecLib["rateLimit (SHA-256 + Redis) + bodyLimiter (10KB) + Zod"]
+  SecLib --> ContactSvc["src/services/contactService.ts -> Resend API"]
+
+  Login --> AuthAPI["/api/auth/google & /api/auth/callback/google"]
+  AuthAPI --> GoogleOIDC["Google OAuth 2.0 / OIDC (PKCE S256 + JWKS)"]
+  AdminUI --> AdminAPI["/api/admin/* (CRUD, sync, upload)"]
+  AdminAPI --> MediaSvc["src/services/mediaStorageService.ts -> Vercel Blob / Local"]
+  AdminAPI --> Prisma
 ```
 
 ---
 
-## 3. Padrões de Componentização
+## 3. Camadas e Responsabilidades
 
-- **Atomicidade e Composição:** Componentes da pasta `src/components/ui/` (`Button`, `Card`, `Badge`, `Modal`, `FeedbackStates`) são puros e não acoplados a fontes de dados de domínio.
-- **Desacoplamento de Tipagem:** A pasta `src/types/` define contratos TypeScript de alto nível (`ProfileData`, `ProjectCase`, `Course`), desvinculados dos validadores de runtime do Zod.
-- **Tema Claro/Escuro:** Gerenciado pelo `ThemeToggle` com sincronização via `useSyncExternalStore` e `MutationObserver`, eliminando renderizações em cascata e estado redundante.
-
+- **`src/app/`:** App Router com Server Components (SEO, `generateMetadata`, `generateStaticParams`, JSON-LD `@graph`) e Client Components interativos (`FormacaoClientView`, `ProjetosClientView`, `ContatoPage`, `Admin*ClientManager`).
+- **`src/components/`:** Primitivos UI (`Button`, `Card`, `Badge`, `Modal`, `FeedbackStates`, `ThemeToggle`), layout (`Navbar`, `Footer`), animações (`Reveal`, `StaggerGroup`) e efeitos Canvas (`CyberMatrixBackground`).
+- **`src/services/`:** `cmsDataService.ts` (CRUD, revalidação ISR, auto-seed idempotente, backup SHA-256), `contactService.ts` (Resend) e `mediaStorageService.ts` (Vercel Blob com verificação de leitura pós-gravação).
+- **`prisma/schema.prisma`:** Modelos `Administrator`, `Certificate`, `Skill`, `CertificateSkill`, `Education`, `Project`, `MediaAsset` e `AuditLog`.

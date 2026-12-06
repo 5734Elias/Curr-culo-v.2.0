@@ -1,3 +1,7 @@
+/**
+ * Endpoints administrativos para listagem e criação de projetos (`GET`/`POST /api/admin/projects`).
+ * Exigem sessão administrativa válida e disparam revalidação das rotas de projetos.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminSession } from '@/lib/auth/serverAuth';
@@ -9,6 +13,7 @@ import {
 import { CreateProjectSchema } from '@/schemas/cms';
 import { extractClientIp, hashIpForPrivacy } from '@/lib/rateLimit';
 
+/** Lista os projetos e estudos de caso gerenciados pelo CMS. */
 export async function GET(req: NextRequest) {
   const session = await getAdminSession(req);
   if (!session) {

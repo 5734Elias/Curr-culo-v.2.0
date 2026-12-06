@@ -1,3 +1,9 @@
+/**
+ * Configuração principal do Next.js com endurecimento de cabeçalhos HTTP (Defense in Depth).
+ *
+ * Define Content-Security-Policy (CSP), HSTS com preload, X-Frame-Options (DENY),
+ * nosniff, Referrer-Policy, Permissions-Policy, COOP e CORP para todas as rotas.
+ */
 import type { NextConfig } from 'next';
 
 const isProduction = process.env.NODE_ENV === 'production';

@@ -1,75 +1,42 @@
-# Guia de Publicação, Operação & Plano de Domínio Futuro (Vercel & CI/CD)
+# Guia de Publicação & Operação — Vercel & CI/CD
 
 ---
 
-## 1. Fluxo de Integração Contínua (GitHub Actions)
+## 1. Projeto Oficial na Vercel
 
-A cada `git push` ou atualização de Pull Request para `main`, o workflow [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) executa em `ubuntu-latest`:
-
-```text
-[ Git Push / Pull Request ]
-       │
-       ▼
-[ GitHub Actions Runner (ubuntu-latest / Node.js 20) ]
-   ├── 1. Checkout do Repositório (actions/checkout@v4)
-   ├── 2. Setup Node.js v20 com cache npm (Currículo/frontend/package-lock.json)
-   ├── 3. npm ci (Instalação limpa e determinística)
-   ├── 4. npm run lint (ESLint 9 + eslint-config-next 16.4.3)
-   ├── 5. npm run typecheck (TypeScript 5 tsc --noEmit)
-   ├── 6. npm run test (7 baterias de testes executadas via npx tsx)
-   └── 7. npm run build (Next.js 16.4.3 build --webpack)
-```
+- **Projeto:** `frontend` (`prj_EB1RhFGf1QZwosDLNm3tf076asfl`)
+- **Domínio de Produção:** `https://frontend-three-khaki-46.vercel.app/`
+- **Repositório GitHub:** `https://github.com/5734Elias/Curr-culo-v.2.0.git`
+- **Branch de Produção:** `main`
+- **Configuração de Build (`vercel.json`):**
+  - `framework`: `nextjs`
+  - `installCommand`: `npm --prefix "Currículo/frontend" ci && ln -sfn "Currículo/frontend/node_modules" node_modules`
+  - `buildCommand`: `npm --prefix "Currículo/frontend" run build`
+  - `outputDirectory`: `Currículo/frontend/.next`
 
 ---
 
-## 2. Publicação Atual no Domínio Gratuito da Vercel (`.vercel.app`)
+## 2. Variáveis de Ambiente Necessárias (Somente Nomes)
 
-### 2.1 Projeto Oficial
-- **Nome do Projeto:** `curr-culo-v-2-0-8kbn` (`prj_zASS41DERn6OMe5xzoSJ7P4hIxQW`)
-- **Domínio Gratuito Padrão:** `https://curr-culo-v-2-0-8kbn.vercel.app`
-- **Root Directory:** `Currículo/frontend`
-- **Resolução Automática de URLs Canônicas ([`src/lib/siteConfig.ts`](../Currículo/frontend/src/lib/siteConfig.ts)):**
-  - `layout.tsx`, `sitemap.ts`, `robots.ts` e `projetos/[slug]/page.tsx` utilizam `getSiteUrl()`, que resolve automaticamente para `NEXT_PUBLIC_SITE_URL`, `VERCEL_PROJECT_PRODUCTION_URL` ou `https://curr-culo-v-2-0-8kbn.vercel.app` com HTTPS forçado (`Strict-Transport-Security`).
-- **Fluxo de Contato Atual (Sem Domínio Próprio de E-mail):**
-  - Enquanto `NEXT_PUBLIC_CONTACT_API_ENABLED` permanece `"false"` (padrão), a página `/contato` opera em modo direto: exibe o botão principal **"Enviar e-mail"** (`mailto:elias.re_is@hotmail.com`) que abre o aplicativo de e-mail do visitante com assunto e mensagem preparados, acompanhado dos links diretos para LinkedIn e GitHub, sem transmitir dados para servidores externos nem utilizar remetentes `@resend.dev` não verificados.
-
-### 2.2 Configuração do Upstash Redis (Plano Gratuito no Vercel Marketplace)
-1. Acesse o painel da [Vercel](https://vercel.com/dashboard) > projeto **`curr-culo-v-2-0-8kbn`**.
-2. Abra a aba **Storage** > **Create Database** > selecione **Upstash for Redis** e escolha o plano **Free** (sem custo).
-3. Conecte o banco ao projeto marcando os escopos **Production** e **Preview** (injeta `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN` ou `KV_REST_API_URL` e `KV_REST_API_TOKEN`).
-4. Em **Settings** > **Environment Variables**, adicione opcionalmente `RATE_LIMIT_SALT` (string aleatória de 32+ caracteres).
-
-### 2.3 Projetos Legados na Vercel (`curr-culo-v-2-0` e `curr-culo-v-2-0-bx4q`)
-- Mantidos sem exclusão automática. Para interromper os checks de build duplicados nos Pull Requests, após autorização do proprietário: acesse cada projeto legado > confirme em **Settings > Domains** que não há domínio ativo > vá em **Settings > Git > Connected Git Repository** > clique em **Disconnect**.
+Configurar em **Vercel > Project Settings > Environment Variables** (*Production* e *Preview*):
+- **Site & Contato:** `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_API_ENABLED`, `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_DESTINATION_EMAIL`
+- **Banco & Storage:** `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`
+- **Autenticação Admin:** `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_ADMIN_EMAIL`, `GOOGLE_ADMIN_SUB`, `AUTH_SECRET`, `NEXTAUTH_URL`
+- **Rate Limiting:** `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `RATE_LIMIT_SALT`
 
 ---
 
-## 3. Plano Futuro para Ativação de Domínio Próprio e Envio Automático (Resend)
+## 3. Fluxo de CI/CD, Preview e Produção
 
-A arquitetura em [`src/lib/siteConfig.ts`](../Currículo/frontend/src/lib/siteConfig.ts), [`src/services/contactService.ts`](../Currículo/frontend/src/services/contactService.ts) e [`src/app/api/contact/route.ts`](../Currículo/frontend/src/app/api/contact/route.ts) foi preparada para **evitar retrabalho de código** quando um domínio próprio for adquirido:
-
-1. **Adquirir um domínio próprio:** Registre o domínio desejado (ex.: `Registro.br`, `Cloudflare Registrar` ou `Vercel Domains`).
-2. **Conectar o domínio à Vercel:** No projeto `curr-culo-v-2-0-8kbn` > **Settings** > **Domains**, adicione o domínio e aponte os registros `A` (`76.76.21.21`) e `CNAME` (`cname.vercel-dns.com`) conforme instruído pela Vercel.
-3. **Validar o domínio no Resend:** Acesse [resend.com/domains](https://resend.com/domains) > **Add Domain** e informe seu domínio (ex.: `seudominio.com.br`).
-4. **Configurar os registros DNS do Resend:** No provedor DNS do seu domínio, adicione os registros gerados pelo Resend:
-   - **DKIM (`TXT`):** `resend._domainkey`
-   - **SPF (`MX` e `TXT`):** no subdomínio `send`
-   - **DMARC (`TXT`):** `_dmarc` (`v=DMARC1; p=none;`)
-   - Clique em **Verify DNS Records** no Resend até obter status **Verified**.
-5. **Definir `CONTACT_FROM_EMAIL` e `RESEND_API_KEY`:** Em `curr-culo-v-2-0-8kbn` > **Settings** > **Environment Variables** (*Production* e *Preview*), defina:
-   - `RESEND_API_KEY`: chave gerada em `resend.com/api-keys`.
-   - `CONTACT_FROM_EMAIL`: remetente do domínio verificado (ex.: `contato@seudominio.com.br`).
-   - `CONTACT_DESTINATION_EMAIL`: `elias.re_is@hotmail.com`.
-6. **Ativar o formulário de envio automático:** Nas variáveis de ambiente da Vercel, defina:
-   - `NEXT_PUBLIC_CONTACT_API_ENABLED="true"`
-7. **Atualizar URLs canônicas, sitemap e metadados:** Nas variáveis de ambiente da Vercel, defina:
-   - `NEXT_PUBLIC_SITE_URL="https://seudominio.com.br"`
-   - Execute um **Redeploy** na aba **Deployments** da Vercel. O `layout.tsx`, `sitemap.xml`, `robots.txt` e os schemas JSON-LD passarão automaticamente a usar o novo domínio.
-8. **Testar o recebimento real:** Envie uma mensagem de teste em `/contato`, verifique o código `HTTP 200`, o `messageId` e o status **Delivered** no painel *Logs* do Resend.
+1. Desenvolver em branch específica (ex.: `feat/portfolio-v3-1-quality-documentation-2026-12-05`).
+2. O GitHub Actions (`.github/workflows/ci.yml`) executa `npm ci`, `lint`, `typecheck`, `test` e `build` em `Currículo/frontend`.
+3. A Vercel gera um **Preview Deployment** automático para a branch/PR.
+4. Validar temas claro/escuro, navegação, CMS e autenticação no Preview.
+5. Efetuar merge na `main` para disparar o **Production Deployment** em `https://frontend-three-khaki-46.vercel.app/`.
 
 ---
 
-## 4. Procedimento de Rollback
+## 4. Validação Pós-Deploy e Rollback
 
-1. Acesse o projeto `curr-culo-v-2-0-8kbn` na Vercel > aba **Deployments**.
-2. Selecione o deployment estável anterior e clique em **Instant Rollback**.
+- **Pós-Deploy:** Confirmar commit SHA publicado na Vercel, testar rotas públicas (`/`, `/sobre`, `/projetos`, `/formacao`, `/curriculo`, `/contato`, `/experiencia`, `/competencias`), verificar `/admin/login`, checar `robots.txt`/`sitemap.xml` e inspecionar logs.
+- **Rollback Seguro:** Em caso de regressão em produção, acessar **Vercel > Deployments**, selecionar o último deployment estável aprovado e acionar **Promote to Production** (ou reverter o commit via `git revert` na `main`).

@@ -3,6 +3,15 @@
 Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
+## [3.1.0] - 2026-12-05
+
+### Adicionado e Aprimorado
+- **Inventário e Auditoria de Ferramentas:** Criados `docs/architecture/FILE_INVENTORY.md` e `docs/tools/TOOLS_AUDIT.md`.
+- **Contrato Visual:** Atualizado `Currículo/frontend/DESIGN.md` cobrindo os tokens reais dos temas escuro (`:root`) e claro (`html.light`), tipografia, superfícies, acessibilidade e restrições de redesign.
+- **Documentação do Código em PT-BR:** Comentários técnicos e JSDoc/TSDoc padronizados em tipos, schemas, utilitários, serviços, rotas de API, componentes, páginas App Router, painel admin e `prisma/schema.prisma`.
+- **Documentação Profissional:** Atualizados `README.md`, `CONTRIBUTING.md`, `docs/ARCHITECTURE.md` (com diagrama Mermaid), `docs/SECURITY.md`, `docs/DEPLOYMENT.md` e `docs/TESTING.md`.
+- **Ferramentas E2E:** Adicionados `@playwright/test` e `@axe-core/playwright` nas dependências de desenvolvimento de `Currículo/frontend`.
+
 ## [3.0.0-phase9] - 2026-10-27
 
 ### Adicionado
