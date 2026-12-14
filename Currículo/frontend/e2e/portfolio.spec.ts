@@ -179,12 +179,11 @@ test.describe('Portfólio Profissional v3.1 — E2E, 3 Temas, Responsividade e W
     page,
   }) => {
     for (const theme of ['dark', 'light', 'sepia'] as const) {
-      await page.addInitScript((selectedTheme) => {
-        try {
-          window.localStorage.setItem('theme', selectedTheme);
-        } catch {
-          // ignora
-        }
+      // Configura a origem e a preferência ANTES de navegar pelas demais rotas.
+      // Evita empilhar addInitScript com valores concorrentes no mesmo contexto.
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await page.evaluate((selectedTheme) => {
+        window.localStorage.setItem('theme', selectedTheme);
       }, theme);
 
       for (const vp of VIEWPORTS) {
