@@ -58,6 +58,28 @@
 | `--outline` | `#94a3b8` | Contornos visíveis |
 | `--outline-variant` | `#cbd5e1` | Divisores e bordas sutis |
 
+
+### 2.3 Tema Sépia (`html.sepia` / `data-theme="sepia"` — Warm Paper)
+| Token CSS | Valor | Uso |
+|---|---|---|
+| `--background` | `#f4ecd8` | Fundo de papel bege |
+| `--foreground` / `--text-primary` | `#433422` | Texto café escuro |
+| `--text-muted` | `#63533e` | Texto secundário |
+| `--surface-lowest` | `#fff9ed` | Cartões elevados |
+| `--surface-low` | `#f1e7d2` | Cartões informativos |
+| `--surface-container` | `#eae0c8` | Blocos e navegação |
+| `--surface-high` | `#e2d3b5` | Superfícies interativas |
+| `--surface-highest` | `#d6c3a0` | Elevação máxima |
+| `--primary` | `#63501a` | Ações e links âmbar profundo |
+| `--primary-fg` | `#fffaf0` | Texto em botão primário |
+| `--secondary` | `#604562` | Acento ameixa escuro |
+| `--outline` | `#766247` | Contornos nítidos |
+| `--outline-variant` | `#c5b594` | Bordas de cartões |
+
+**Seleção e persistência:** `ThemeToggle` alterna Escuro → Claro → Sépia → Escuro. A preferência fica no `localStorage.theme` com valores `dark`, `light`, `sepia`. O script inicial no layout aplica `data-theme` e a classe homônima ao elemento `html` antes de renderizar a página. Sem preferência, prevalece `prefers-color-scheme` (claro ou escuro). O novo tema não altera imagens ou geometria.
+
+**QA obrigatório:** validar todos os três temas em todas as rotas, nas resoluções da matriz responsiva, incluindo chips, badges, campos, navegação e versão de impressão. Testes `axe-core` não substituem revisão visual.
+
 ---
 
 ## 3. Tipografia e Legibilidade

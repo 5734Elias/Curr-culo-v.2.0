@@ -24,9 +24,9 @@ export const Badge: React.FC<BadgeProps> = ({
   const categoryStyles: Record<CourseCategory, string> = {
     desenvolvimento: 'bg-cyber-blue/10 text-cyber-blue border-cyber-blue/30',
     dados: 'bg-electric-indigo/10 text-electric-indigo border-electric-indigo/30',
-    ia: 'bg-[rgba(255,246,228,0.1)] text-[#ffe173] border-[#ffe173]/30 [.light_&]:bg-amber-100 [.light_&]:text-amber-900 [.light_&]:border-amber-400',
-    cloud: 'bg-cyber-blue/10 text-[#74f5ff] border-[#74f5ff]/30 [.light_&]:bg-cyan-100 [.light_&]:text-cyan-900 [.light_&]:border-cyan-400',
-    seguranca: 'bg-[rgba(255,180,171,0.1)] text-[#ffb4ab] border-[#ffb4ab]/30 [.light_&]:bg-rose-100 [.light_&]:text-rose-900 [.light_&]:border-rose-400',
+    ia: 'bg-[rgba(255,246,228,0.1)] text-[#ffe173] border-[#ffe173]/30 [.light_&]:bg-amber-100 [.light_&]:text-amber-900 [.light_&]:border-amber-400 [.sepia_&]:bg-[#e5d3ad] [.sepia_&]:text-[#594019] [.sepia_&]:border-[#a1834e]',
+    cloud: 'bg-cyber-blue/10 text-[#74f5ff] border-[#74f5ff]/30 [.light_&]:bg-cyan-100 [.light_&]:text-cyan-900 [.light_&]:border-cyan-400 [.sepia_&]:bg-[#e0dec9] [.sepia_&]:text-[#385141] [.sepia_&]:border-[#718b73]',
+    seguranca: 'bg-[rgba(255,180,171,0.1)] text-[#ffb4ab] border-[#ffb4ab]/30 [.light_&]:bg-rose-100 [.light_&]:text-rose-900 [.light_&]:border-rose-400 [.sepia_&]:bg-[#f1d6c7] [.sepia_&]:text-[#72372e] [.sepia_&]:border-[#a97560]',
     infraestrutura: 'bg-surface-container/60 text-text-muted border-outline-variant',
     outros: 'bg-surface-low text-text-primary border-outline/40',
   };

@@ -2,7 +2,7 @@
  * Layout raiz da aplicação (Server Component).
  *
  * Configura fontes (`Inter` e `JetBrains_Mono`), metadados globais de SEO/OpenGraph,
- * script inline de prevenção de FOUC para o tema claro/escuro, dados estruturados
+ * script inline de prevenção de FOUC para os três temas, dados estruturados
  * JSON-LD (`Person` e `WebSite`) e fundo visual global.
  */
 import type { Metadata } from 'next';
@@ -148,13 +148,12 @@ export default function RootLayout({
                 try {
                   var saved = localStorage.getItem('theme');
                   var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-                  if (saved === 'light' || (!saved && prefersLight)) {
-                    document.documentElement.classList.add('light');
-                    document.documentElement.classList.remove('dark');
-                  } else {
-                    document.documentElement.classList.add('dark');
-                    document.documentElement.classList.remove('light');
-                  }
+                  var selected = saved === 'dark' || saved === 'light' || saved === 'sepia'
+                    ? saved : (prefersLight ? 'light' : 'dark');
+                  var root = document.documentElement;
+                  root.classList.remove('dark', 'light', 'sepia');
+                  root.classList.add(selected);
+                  root.setAttribute('data-theme', selected);
                 } catch (e) {}
               })();
             `,
@@ -165,11 +164,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#0d1515] text-[#dce4e4] antialiased selection:bg-[#00f2ff] selection:text-[#00363a] relative min-h-screen">
+      <body className="bg-background text-foreground antialiased relative min-h-screen">
         {/* Skip to main content link para Acessibilidade WCAG 2.2 AA */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#00f2ff] focus:text-[#00363a] focus:font-bold focus:rounded focus:outline-none focus:ring-2 focus:ring-[#00f2ff]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-cyber-blue focus:text-cyber-blue-fg focus:font-bold focus:rounded focus:outline-none focus:ring-2 focus:ring-cyber-blue"
         >
           Pular para o conteúdo principal
         </a>

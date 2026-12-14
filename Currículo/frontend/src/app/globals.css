@@ -1,6 +1,6 @@
 /**
  * Folha de estilos global (Tailwind CSS v4).
- * Define tokens semânticos dos temas escuro (`:root`) e claro (`html.light`),
+ * Define tokens semânticos dos temas escuro (`:root`), claro (`html.light`) e sépia (`html.sepia`),
  * utilitários de superfície em 3 níveis, foco acessível, redução de movimento e impressão.
  */
 @import "tailwindcss";
@@ -52,6 +52,38 @@ html.light {
   
   --outline: #64748b;
   --outline-variant: #cbd5e1;
+}
+
+
+/*
+ * Tema sépia: papel quente com tipografia café. Mantém a identidade da aplicação
+ * e reaproveita as mesmas classes semânticas Tailwind usadas nos temas anteriores.
+ */
+html.sepia,
+html[data-theme="sepia"] {
+  color-scheme: light;
+  --background: #f4ecd8;
+  --foreground: #433422;
+  --surface-lowest: #fff9ed;
+  --surface-low: #f1e7d2;
+  --surface-container: #eae0c8;
+  --surface-high: #e2d3b5;
+  --surface-highest: #d6c3a0;
+
+  /* Âmbar/oliva profundo para links e controles acessíveis no fundo bege. */
+  --primary: #63501a;
+  --primary-light: #705b20;
+  --primary-dark: #403512;
+  --primary-fg: #fffaf0;
+  --primary-hover: #443811;
+  --secondary: #604562;
+  --secondary-container: #e6d9e4;
+
+  --text-primary: #433422;
+  --text-muted: #63533e;
+
+  --outline: #766247;
+  --outline-variant: #c5b594;
 }
 
 @theme inline {
@@ -147,6 +179,35 @@ html.light .glass-panel {
   background: #ffffff;
   border: 1px solid rgba(203, 213, 225, 0.9);
   color: #0f172a;
+}
+
+
+/* Corrige superfícies legadas com cores literais, sem alterar a versão escura/clara. */
+html.sepia .surface-tier-1,
+html.sepia .glass-panel,
+html[data-theme="sepia"] .surface-tier-1,
+html[data-theme="sepia"] .glass-panel {
+  background-color: var(--surface-lowest);
+  border-color: var(--outline-variant);
+  color: var(--text-primary);
+}
+html.sepia .surface-tier-2,
+html[data-theme="sepia"] .surface-tier-2 {
+  background-color: var(--surface-low);
+  border-color: var(--outline-variant);
+  color: var(--text-primary);
+}
+html.sepia .surface-tier-3,
+html[data-theme="sepia"] .surface-tier-3 {
+  background-color: var(--surface-container);
+  border-color: var(--primary);
+  color: var(--text-primary);
+}
+
+/* Textos de seleção sempre adotam a paleta ativa. */
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-fg);
 }
 
 .glass-panel-hover {
