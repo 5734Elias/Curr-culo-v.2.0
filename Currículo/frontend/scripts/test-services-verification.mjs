@@ -280,8 +280,11 @@ assert.ok(
   'ThemeToggle deve persistir a escolha de tema no localStorage.'
 );
 assert.ok(
-  themeToggleSource.includes("document.documentElement.classList.toggle('light'"),
-  'ThemeToggle deve sincronizar as classes light/dark no documentElement.'
+  themeToggleSource.includes("root.classList.remove(...THEMES)") &&
+    themeToggleSource.includes("root.classList.add(theme)") &&
+    themeToggleSource.includes("root.setAttribute('data-theme', theme)") &&
+    themeToggleSource.includes("['dark', 'light', 'sepia']"),
+  'ThemeToggle deve sincronizar as classes dark/light/sepia e o atributo data-theme no documentElement.'
 );
 console.log('  -> Mecanismo nativo React 19 (useSyncExternalStore + MutationObserver + localStorage) confirmado.');
 
