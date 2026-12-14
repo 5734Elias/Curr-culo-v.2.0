@@ -25,7 +25,7 @@ const VIEWPORTS = [
 
 const SCREENSHOT_DIR = path.resolve(process.cwd(), 'test-results', 'screenshots');
 
-test.describe('Portfólio Profissional v3.1 — E2E, Temas, Responsividade e WCAG 2.2 AA', () => {
+test.describe('Portfólio Profissional v3.1 — E2E, 3 Temas, Responsividade e WCAG 2.2 AA', () => {
   test.beforeAll(() => {
     fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
   });
@@ -37,7 +37,7 @@ test.describe('Portfólio Profissional v3.1 — E2E, Temas, Responsividade e WCA
     await expect(page.locator('body')).toContainText(/Acesso Administrativo/i);
   });
 
-  test('Persistência do tema claro e escuro durante navegação e reload', async ({ page }) => {
+  test('Persistência dos temas claro, sépia e escuro durante navegação e reload', async ({ page }) => {
     await page.addInitScript(() => {
       try {
         if (!window.localStorage.getItem('theme')) {
@@ -71,10 +71,18 @@ test.describe('Portfólio Profissional v3.1 — E2E, Temas, Responsividade e WCA
     await page.reload({ waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveClass(/light/);
 
-    // Alterna de volta para escuro
-    const toggleDarkBtn = page.getByRole('button', { name: /Ativar tema escuro/i });
-    await toggleDarkBtn.click();
-    await expect(page.locator('html')).not.toHaveClass(/light/);
+    // Avança para o terceiro tema sem trocar de página ou perder a preferência.
+    await page.getByRole('button', { name: /Ativar tema sépia/i }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sepia');
+    await page.goto('/competencias', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveClass(/sepia/);
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sepia');
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('sepia');
+
+    // Completa o ciclo sépia → escuro.
+    await page.getByRole('button', { name: /Ativar tema escuro/i }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 
   test('Formulário de contato e filtros interativos de projetos/formação', async ({ page }) => {
@@ -96,7 +104,7 @@ test.describe('Portfólio Profissional v3.1 — E2E, Temas, Responsividade e WCA
     await expect(page.locator('a[href^="https://t.me/"]').first()).toBeVisible();
   });
 
-  for (const theme of ['dark', 'light'] as const) {
+  for (const theme of ['dark', 'light', 'sepia'] as const) {
     test(`Auditoria axe-core (WCAG 2.2 AA) e console limpo no tema ${theme}`, async ({ page }) => {
       await page.addInitScript((selectedTheme) => {
         try {
@@ -133,17 +141,7 @@ test.describe('Portfólio Profissional v3.1 — E2E, Temas, Responsividade e WCA
         const res = await page.goto(route.path, { waitUntil: 'networkidle' });
         expect(res?.status(), `Status HTTP em ${route.path}`).toBe(200);
 
-        if (theme === 'light') {
-          await page.evaluate(() => {
-            document.documentElement.classList.add('light');
-            document.documentElement.classList.remove('dark');
-          });
-        } else {
-          await page.evaluate(() => {
-            document.documentElement.classList.remove('light');
-            document.documentElement.classList.add('dark');
-          });
-        }
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
         // Aguarda animações iniciais estabilizarem
         await page.waitForTimeout(250);
@@ -177,10 +175,10 @@ test.describe('Portfólio Profissional v3.1 — E2E, Temas, Responsividade e WCA
     });
   }
 
-  test('Matriz responsiva (375, 768, 1024, 1440, 1920) e captura de screenshots nos 2 temas', async ({
+  test('Matriz responsiva (375, 768, 1024, 1440, 1920) e captura de screenshots nos 3 temas', async ({
     page,
   }) => {
-    for (const theme of ['dark', 'light'] as const) {
+    for (const theme of ['dark', 'light', 'sepia'] as const) {
       await page.addInitScript((selectedTheme) => {
         try {
           window.localStorage.setItem('theme', selectedTheme);
@@ -194,17 +192,7 @@ test.describe('Portfólio Profissional v3.1 — E2E, Temas, Responsividade e WCA
 
         for (const route of PUBLIC_ROUTES) {
           await page.goto(route.path, { waitUntil: 'domcontentloaded' });
-          if (theme === 'light') {
-            await page.evaluate(() => {
-              document.documentElement.classList.add('light');
-              document.documentElement.classList.remove('dark');
-            });
-          } else {
-            await page.evaluate(() => {
-              document.documentElement.classList.remove('light');
-              document.documentElement.classList.add('dark');
-            });
-          }
+          await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
           await page.waitForTimeout(150);
 
