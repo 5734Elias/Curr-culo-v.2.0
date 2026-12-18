@@ -11,7 +11,7 @@
 [![React 19.2](https://img.shields.io/badge/React-19.2.8-0D1515?logo=react)](https://react.dev/)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5.x-0D1515?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS 4](https://img.shields.io/badge/TailwindCSS-4.x-0D1515?logo=tailwindcss)](https://tailwindcss.com/)
-[![WCAG 2.2 AA](https://img.shields.io/badge/Accessibility-WCAG%202.2%20AA-0D1515)](#qualidade-testes-e-acessibilidade)
+[![WCAG 2.2 Aligned](https://img.shields.io/badge/Accessibility-WCAG%202.2%20Aligned-0D1515)](#qualidade-testes-e-acessibilidade)
 
 **Demonstração oficial em produção:** https://frontend-three-khaki-46.vercel.app/
 
@@ -32,7 +32,7 @@ Combina páginas públicas otimizadas (App Router / SSG / ISR), painel administr
 - **CMS Administrativo Seguro (`/admin`):** gestão de certificados, competências e projetos com Google OIDC, PKCE S256, JWT (`jose`), trilha `AuditLog` e validação de mídia por Magic Bytes.
 - **Resiliência Fail-Safe:** `cmsDataService` com fallback determinístico para os dados estáticos em `src/data/` caso o banco PostgreSQL não esteja acessível.
 - **Segurança & LGPD:** headers HTTP estritos (CSP, HSTS, `X-Frame-Options: DENY`, COOP/CORP), rate limiting com anonimização de IP (SHA-256 + salt), honeypot e limite de corpo de requisição (10 KB).
-- **SEO & Acessibilidade (WCAG 2.2 AA):** JSON-LD `@graph`, `sitemap.ts`, `robots.ts`, suporte a `prefers-reduced-motion`, foco visível, skip link e testes automatizados com `@axe-core/playwright`.
+- **SEO & Acessibilidade (Alinhamento WCAG 2.2 AA):** JSON-LD `@graph`, `sitemap.ts`, `robots.ts`, suporte a `prefers-reduced-motion`, foco visível, skip link e testes automatizados com `@axe-core/playwright`.
 - **Pipeline de CI (`.github/workflows/ci.yml`):** `npm ci`, `npm audit --omit=dev --audit-level=critical`, `lint`, `typecheck`, `test`, `build` e E2E Playwright + WCAG 2.2 AA (5 cenários em `e2e/portfolio.spec.ts`).
 
 ### Planejado / Melhorias Futuras

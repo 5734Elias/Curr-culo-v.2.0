@@ -11,7 +11,7 @@
 [![React 19.2](https://img.shields.io/badge/React-19.2.8-0D1515?logo=react)](https://react.dev/)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5.x-0D1515?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS 4](https://img.shields.io/badge/TailwindCSS-4.x-0D1515?logo=tailwindcss)](https://tailwindcss.com/)
-[![WCAG 2.2 AA](https://img.shields.io/badge/Accessibility-WCAG%202.2%20AA-0D1515)](#quality-testing--accessibility)
+[![WCAG 2.2 Aligned](https://img.shields.io/badge/Accessibility-WCAG%202.2%20Aligned-0D1515)](#quality-testing--accessibility)
 
 **Live Production Deployment:** https://frontend-three-khaki-46.vercel.app/
 
@@ -30,7 +30,7 @@ Full Stack portfolio and engineering showcase of **Elias Ribeiro dos Reis** (Sys
 - **Secure Admin CMS (`/admin`):** management of certificates, skills, and case studies using Google OIDC, PKCE S256, `jose` JWT, `AuditLog` trail, and Magic Bytes media validation.
 - **Fail-Safe Resilience:** `cmsDataService` falls back deterministically to static datasets in `src/data/` if PostgreSQL is unreachable.
 - **Application Security & Privacy (LGPD):** strict HTTP security headers (CSP, HSTS, `X-Frame-Options: DENY`, COOP/CORP), IP-anonymized rate limiting (SHA-256 + salt), honeypot, and 10 KB request body cap.
-- **SEO & Accessibility (WCAG 2.2 AA):** JSON-LD `@graph`, `sitemap.ts`, `robots.ts`, `prefers-reduced-motion`, visible focus, skip links, and automated `@axe-core/playwright` checks.
+- **SEO & Accessibility (WCAG 2.2 AA Aligned):** JSON-LD `@graph`, `sitemap.ts`, `robots.ts`, `prefers-reduced-motion`, visible focus, skip links, and automated `@axe-core/playwright` checks.
 - **CI Pipeline (`.github/workflows/ci.yml`):** `npm ci`, `npm audit --omit=dev --audit-level=critical`, `lint`, `typecheck`, `test`, `build`, and 5 Playwright + WCAG 2.2 AA E2E tests (`e2e/portfolio.spec.ts`).
 
 ### Planned
